@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CherryPortal - Activity 7: CSS Padding</title>
+  <link rel="stylesheet" href="../css/style.css"/>
+</head>
+<body>
+  <div class="mobile-topbar">
+    <button class="hamburger" onclick="toggleSidebar()">&#9776;</button>
+    <span class="mobile-brand">Activity 7</span>
+    <div style="width:28px"></div>
+  </div>
+  <div class="app-layout">
+    <div class="sidebar-overlay" id="sidebar-overlay" onclick="closeSidebar()"></div>
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-brand">
+          <div class="logo-mark">&#127891;</div>
+          <span class="sidebar-brand-name">CherryPortal</span>
+        </div>
+        <div class="sidebar-user">
+          <div class="user-avatar" id="sb-avatar">C</div>
+          <div>
+            <div class="user-info-name" id="sb-name">Cherry Mae</div>
+            <div class="user-info-role">Student</div>
+          </div>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">Menu</div>
+        <a class="nav-item" href="../home.html"><span class="nav-icon">&#127968;</span> Home</a>
+        <div class="nav-section-label" style="margin-top:16px">HTML Activities</div>
+        <a class="nav-item" href="activity1.html"><span class="nav-icon">1</span> Activity 1</a>
+        <a class="nav-item" href="activity2.html"><span class="nav-icon">2</span> Activity 2</a>
+        <a class="nav-item" href="activity3.html"><span class="nav-icon">3</span> Activity 3</a>
+        <a class="nav-item" href="activity4.html"><span class="nav-icon">4</span> Activity 4</a>
+        <a class="nav-item" href="activity5.html"><span class="nav-icon">5</span> Activity 5</a>
+        <div class="nav-section-label" style="margin-top:16px">CSS Activities</div>
+        <a class="nav-item" href="activity6.html"><span class="nav-icon">6</span> Activity 6</a>
+        <a class="nav-item active" href="activity7.html"><span class="nav-icon">7</span> Activity 7</a>
+        <a class="nav-item" href="activity8.html"><span class="nav-icon">8</span> Activity 8</a>
+        <a class="nav-item" href="activity9.html"><span class="nav-icon">9</span> Activity 9</a>
+        <a class="nav-item" href="activity10.html"><span class="nav-icon">10</span> Activity 10</a>
+        <div class="nav-section-label" style="margin-top:16px">PHP &amp; MySQL</div>
+        <a class="nav-item" href="activity11.html"><span class="nav-icon">11</span> Activity 11</a>
+        <a class="nav-item" href="activity12.html"><span class="nav-icon">12</span> Activity 12</a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="btn-logout" onclick="doLogout()"><span class="nav-icon">&#8617;</span> Log Out</button>
+      </div>
+    </aside>
+    <div class="main-wrap">
+      <div class="page-content">
+        <div class="act-page-header">
+          <div class="act-page-num">7</div>
+          <div>
+            <div class="act-page-title">CSS Padding (Left)</div>
+            <div class="act-page-sub">Control inner spacing between content and element border using padding-left.</div>
+          </div>
+        </div>
+
+        <!-- Live Demo -->
+        <div class="act-content-card" style="margin-bottom:20px;">
+          <h3>&#9654; Live Interactive Demo</h3>
+          <p style="color:var(--muted2);font-size:14px;margin-bottom:18px;">Drag the slider to change the padding-left value and see the image shift.</p>
+          <div style="display:flex;gap:16px;flex-wrap:wrap;margin-bottom:18px;align-items:center;">
+            <label style="font-size:13px;color:var(--muted2);">padding-left: <input type="range" min="0" max="120" value="60" id="pl" oninput="updatePadding()" style="vertical-align:middle;width:120px"> <span id="pl-val">60</span>px</label>
+          </div>
+          <div style="background:#fff;border-radius:8px;padding:16px;">
+            <h2 style="color:#333;font-size:16px;margin-bottom:12px;">CSS Padding — Left Padding Example</h2>
+            <div id="demo-container" style="border:2px solid #333;padding-left:60px;padding-top:20px;padding-bottom:20px;width:420px;">
+              <div style="margin-bottom:12px;font-weight:bold;color:#333;font-size:13px;">This image is pushed to the right using padding-left</div>
+              <img src="../images/activity7/padding.png" alt="Sample Image" style="width:200px;height:auto;border-radius:10px;">
+            </div>
+          </div>
+        </div>
+
+        <div class="exercise-list">
+          <div class="exercise-card">
+            <div class="exercise-header open" onclick="toggleExercise(this)">
+              <span class="ex-badge">Exercise</span>
+              <div>
+                <div class="ex-title">CSS Padding Left Example</div>
+                <div class="ex-sub">Using padding-left to push image content inward.</div>
+              </div>
+              <span class="ex-chevron">&#9660;</span>
+            </div>
+            <div class="exercise-body open">
+              <div class="ex-tabs">
+                <button class="ex-tab-btn active" onclick="switchTab(this,'act7-preview')">&#128247; Output</button>
+                <button class="ex-tab-btn" onclick="switchTab(this,'act7-code')">&#128196; Code</button>
+              </div>
+              <div class="ex-panel active" id="act7-preview">
+                <div style="background:#fff;padding:20px 10px;border-radius:8px;">
+                  <h2 style="color:#333;margin-bottom:12px;font-size:16px;">CSS Padding — Left Padding Example</h2>
+                  <div style="border:2px solid #333;padding-left:60px;padding-top:20px;padding-bottom:20px;width:420px;">
+                    <div style="margin-bottom:12px;font-weight:bold;color:#333;font-size:13px;">This image is pushed to the right using padding-left</div>
+                    <img src="../images/activity7/padding.png" alt="Sample Image" style="width:200px;height:auto;border-radius:10px;">
+                  </div>
+                </div>
+              </div>
+              <div class="ex-panel" id="act7-code">
+                <div class="code-block">
+                  <div class="code-block-label">
+                    <span>&#128196; HTML Source Code</span>
+                    <button class="btn-copy" onclick="copyCode('code-act7',this)">&#128203; Copy</button>
+                  </div>
+                  <pre class="code-pre" id="code-act7">&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;CSS Padding Left Example&lt;/title&gt;
+    &lt;style&gt;
+        body { font-family: Arial, sans-serif; margin: 30px; }
+        .container {
+            border: 2px solid #333;
+            padding-left: 60px;
+            padding-top: 20px;
+            padding-bottom: 20px;
+            width: 400px;
+        }
+        img { width: 200px; height: auto; border-radius: 10px; }
+        .title { margin-bottom: 15px; font-weight: bold; }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h2&gt;CSS Padding - Left Padding Example&lt;/h2&gt;
+    &lt;div class="container"&gt;
+        &lt;div class="title"&gt;This image is pushed to the right using padding-left&lt;/div&gt;
+        &lt;img src="baby.jpg" alt="Sample Image"&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="act-content-card" style="margin-top:20px;">
+          <h3>&#128218; Concept: CSS Padding</h3>
+          <ul class="task-list" style="margin-top:12px;">
+            <li class="task-item"><span class="task-dot"></span><div>Padding adds space <em>inside</em> the border of an element (unlike margin which is outside)</div></li>
+            <li class="task-item"><span class="task-dot"></span><div><strong>padding-left: 60px</strong> — pushes content 60px from the left border inward</div></li>
+            <li class="task-item"><span class="task-dot"></span><div>Padding increases the element's total size (unless box-sizing: border-box is used)</div></li>
+            <li class="task-item"><span class="task-dot"></span><div>Shorthand: <code>padding: top right bottom left</code> (clockwise)</div></li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </div>
+  <div class="lightbox" id="lightbox">
+    <button class="lb-close" onclick="closeLightbox()">&#10005;</button>
+    <img id="lb-img" src="" alt=""/>
+    <div class="lb-caption" id="lb-caption"></div>
+  </div>
+  <script src="../js/main.js"></script>
+  <script>
+    function switchTab(btn, panelId) {
+      const card = btn.closest('.exercise-body');
+      card.querySelectorAll('.ex-tab-btn').forEach(b => b.classList.remove('active'));
+      card.querySelectorAll('.ex-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(panelId).classList.add('active');
+    }
+    function copyCode(id, btn) {
+      const text = document.getElementById(id).innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        btn.textContent = '✓ Copied!';
+        btn.classList.add('copied');
+        setTimeout(() => { btn.innerHTML = '📋 Copy'; btn.classList.remove('copied'); }, 2000);
+      });
+    }
+    function updatePadding() {
+      const pl = document.getElementById('pl').value;
+      document.getElementById('pl-val').textContent = pl;
+      document.getElementById('demo-container').style.paddingLeft = pl + 'px';
+    }
+  </script>
+</body>
+</html>

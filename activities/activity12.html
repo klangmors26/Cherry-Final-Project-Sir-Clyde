@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CherryPortal - Activity 12: Members Only</title>
+  <link rel="stylesheet" href="../css/style.css"/>
+</head>
+<body>
+  <div class="mobile-topbar">
+    <button class="hamburger" onclick="toggleSidebar()">&#9776;</button>
+    <span class="mobile-brand">Activity 12</span>
+    <div style="width:28px"></div>
+  </div>
+  <div class="app-layout">
+    <div class="sidebar-overlay" id="sidebar-overlay" onclick="closeSidebar()"></div>
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-brand">
+          <div class="logo-mark">&#127891;</div>
+          <span class="sidebar-brand-name">CherryPortal</span>
+        </div>
+        <div class="sidebar-user">
+          <div class="user-avatar" id="sb-avatar">C</div>
+          <div>
+            <div class="user-info-name" id="sb-name">Cherry Mae</div>
+            <div class="user-info-role">Student</div>
+          </div>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">Menu</div>
+        <a class="nav-item" href="../home.html"><span class="nav-icon">&#127968;</span> Home</a>
+        <div class="nav-section-label" style="margin-top:16px">HTML Activities</div>
+        <a class="nav-item" href="activity1.html"><span class="nav-icon">1</span> Activity 1</a>
+        <a class="nav-item" href="activity2.html"><span class="nav-icon">2</span> Activity 2</a>
+        <a class="nav-item" href="activity3.html"><span class="nav-icon">3</span> Activity 3</a>
+        <a class="nav-item" href="activity4.html"><span class="nav-icon">4</span> Activity 4</a>
+        <a class="nav-item" href="activity5.html"><span class="nav-icon">5</span> Activity 5</a>
+        <div class="nav-section-label" style="margin-top:16px">CSS Activities</div>
+        <a class="nav-item" href="activity6.html"><span class="nav-icon">6</span> Activity 6</a>
+        <a class="nav-item" href="activity7.html"><span class="nav-icon">7</span> Activity 7</a>
+        <a class="nav-item" href="activity8.html"><span class="nav-icon">8</span> Activity 8</a>
+        <a class="nav-item" href="activity9.html"><span class="nav-icon">9</span> Activity 9</a>
+        <a class="nav-item" href="activity10.html"><span class="nav-icon">10</span> Activity 10</a>
+        <div class="nav-section-label" style="margin-top:16px">PHP &amp; MySQL</div>
+        <a class="nav-item" href="activity11.html"><span class="nav-icon">11</span> Activity 11</a>
+        <a class="nav-item active" href="activity12.html"><span class="nav-icon">12</span> Activity 12</a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="btn-logout" onclick="doLogout()"><span class="nav-icon">&#8617;</span> Log Out</button>
+      </div>
+    </aside>
+    <div class="main-wrap">
+      <div class="page-content">
+        <div class="act-page-header">
+          <div class="act-page-num">12</div>
+          <div>
+            <div class="act-page-title">Members Only — Session Management</div>
+            <div class="act-page-sub">Restrict page access using PHP $_SESSION. Login/Logout flow with session protection.</div>
+          </div>
+        </div>
+
+        <!-- Status banner -->
+        <div id="session-banner" style="background:rgba(108,142,245,.1);border:1.5px solid var(--accent);border-radius:12px;padding:16px 20px;margin-bottom:24px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;">
+          <div style="display:flex;gap:14px;align-items:center;">
+            <span style="font-size:22px;" id="session-icon">&#128274;</span>
+            <div>
+              <div style="font-size:14px;font-weight:700;color:var(--accent);margin-bottom:3px;" id="session-status">Not Logged In</div>
+              <div style="font-size:13px;color:var(--muted2);" id="session-msg">Log in below to access the Members Only area.</div>
+            </div>
+          </div>
+          <button id="session-action-btn" onclick="simulateLogin()" style="padding:8px 18px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:white;border:none;border-radius:8px;font-weight:700;font-size:13px;cursor:pointer;font-family:'Outfit',sans-serif;">
+            Simulate Login &#128273;
+          </button>
+        </div>
+
+        <!-- Login form (shown when logged out) -->
+        <div id="login-area">
+          <div class="act-content-card" style="margin-bottom:20px;max-width:400px;">
+            <h3>&#128273; Member Login</h3>
+            <p style="color:var(--muted2);font-size:13px;margin:8px 0 16px;">Demo credentials: <code style="color:var(--accent);">admin</code> / <code style="color:var(--accent);">1234</code></p>
+            <div style="margin-bottom:12px;">
+              <label style="font-size:13px;color:var(--muted2);display:block;margin-bottom:6px;">Username</label>
+              <input type="text" id="login-user" value="admin" style="width:100%;padding:10px 14px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:14px;font-family:'Outfit',sans-serif;">
+            </div>
+            <div style="margin-bottom:16px;">
+              <label style="font-size:13px;color:var(--muted2);display:block;margin-bottom:6px;">Password</label>
+              <input type="password" id="login-pass" value="1234" style="width:100%;padding:10px 14px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:14px;font-family:'Outfit',sans-serif;">
+            </div>
+            <button onclick="doSimLogin()" style="width:100%;padding:11px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:white;border:none;border-radius:8px;font-weight:700;font-size:14px;cursor:pointer;font-family:'Outfit',sans-serif;">
+              Login &#8594;
+            </button>
+            <div id="login-err" style="display:none;margin-top:10px;color:#f87171;font-size:13px;text-align:center;">&#10005; Invalid credentials. Try admin / 1234</div>
+          </div>
+        </div>
+
+        <!-- Members only content (shown when logged in) -->
+        <div id="members-area" style="display:none;">
+          <div style="background:rgba(52,211,153,.08);border:1.5px solid var(--green);border-radius:12px;padding:20px 24px;margin-bottom:24px;">
+            <div style="font-size:16px;font-weight:700;color:var(--green);margin-bottom:8px;">&#9989; Welcome to the Members Only Area!</div>
+            <div style="font-size:14px;color:var(--muted2);">You are now logged in as <strong style="color:var(--text);" id="logged-in-user">admin</strong>. This content is only visible to authenticated users.</div>
+          </div>
+          <div class="act-content-card">
+            <h3>&#128274; Protected Content</h3>
+            <p style="color:var(--muted2);font-size:14px;margin-top:8px;">On the live server, this section would display exclusive content restricted by <code>$_SESSION['logged_in']</code> checks. Unauthenticated users are redirected to the login page.</p>
+            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin-top:16px;">
+              <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:16px;text-align:center;">
+                <div style="font-size:24px;margin-bottom:8px;">&#128196;</div>
+                <div style="font-size:13px;font-weight:700;color:var(--text);">Grade Reports</div>
+                <div style="font-size:12px;color:var(--muted2);margin-top:4px;">Member exclusive</div>
+              </div>
+              <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:16px;text-align:center;">
+                <div style="font-size:24px;margin-bottom:8px;">&#128202;</div>
+                <div style="font-size:13px;font-weight:700;color:var(--text);">Attendance Records</div>
+                <div style="font-size:12px;color:var(--muted2);margin-top:4px;">Member exclusive</div>
+              </div>
+              <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:16px;text-align:center;">
+                <div style="font-size:24px;margin-bottom:8px;">&#128276;</div>
+                <div style="font-size:13px;font-weight:700;color:var(--text);">Announcements</div>
+                <div style="font-size:12px;color:var(--muted2);margin-top:4px;">Member exclusive</div>
+              </div>
+            </div>
+            <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border);">
+              <button onclick="doSimLogout()" style="padding:10px 20px;background:rgba(239,68,68,.1);color:#f87171;border:1.5px solid rgba(239,68,68,.3);border-radius:8px;cursor:pointer;font-weight:700;font-size:13px;font-family:'Outfit',sans-serif;">
+                &#8617; Log Out
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PHP Code -->
+        <div class="exercise-list" style="margin-top:20px;">
+          <div class="exercise-card">
+            <div class="exercise-header open" onclick="toggleExercise(this)">
+              <span class="ex-badge">PHP Code</span>
+              <div>
+                <div class="ex-title">Session Login / Logout / Guard</div>
+                <div class="ex-sub">PHP code for login.php, logout.php, and members.php session protection.</div>
+              </div>
+              <span class="ex-chevron">&#9660;</span>
+            </div>
+            <div class="exercise-body open">
+              <div class="ex-tabs">
+                <button class="ex-tab-btn active" onclick="switchTab(this,'p12-login')">login.php</button>
+                <button class="ex-tab-btn" onclick="switchTab(this,'p12-members')">members.php</button>
+                <button class="ex-tab-btn" onclick="switchTab(this,'p12-logout')">logout.php</button>
+              </div>
+              <div class="ex-panel active" id="p12-login">
+                <div class="code-block">
+                  <div class="code-block-label">
+                    <span>&#128196; login.php</span>
+                    <button class="btn-copy" onclick="copyCode('code-login',this)">&#128203; Copy</button>
+                  </div>
+                  <pre class="code-pre" id="code-login">&lt;?php
+session_start();
+
+// If already logged in, skip to members page
+if (isset($_SESSION['logged_in']) &amp;&amp; $_SESSION['logged_in'] === true) {
+    header("Location: members.php");
+    exit();
+}
+
+$error = "";
+
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    $username = $_POST['username'] ?? '';
+    $password = $_POST['password'] ?? '';
+
+    // In production, verify against a database with password_hash/password_verify
+    if ($username === "admin" &amp;&amp; $password === "1234") {
+        $_SESSION['logged_in'] = true;
+        $_SESSION['username'] = $username;
+        header("Location: members.php");
+        exit();
+    } else {
+        $error = "Invalid username or password.";
+    }
+}
+?&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Login&lt;/title&gt;
+    &lt;link rel="stylesheet" href="../css/style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h2&gt;Member Login&lt;/h2&gt;
+    &lt;?php if ($error): ?&gt;
+        &lt;p style="color:red;"&gt;&lt;?= htmlspecialchars($error) ?&gt;&lt;/p&gt;
+    &lt;?php endif; ?&gt;
+    &lt;form method="POST"&gt;
+        &lt;input type="text" name="username" placeholder="Username" required&gt;
+        &lt;input type="password" name="password" placeholder="Password" required&gt;
+        &lt;button type="submit"&gt;Login&lt;/button&gt;
+    &lt;/form&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+                </div>
+              </div>
+              <div class="ex-panel" id="p12-members">
+                <div class="code-block">
+                  <div class="code-block-label">
+                    <span>&#128196; members.php</span>
+                    <button class="btn-copy" onclick="copyCode('code-members',this)">&#128203; Copy</button>
+                  </div>
+                  <pre class="code-pre" id="code-members">&lt;?php
+session_start();
+
+// ── Session Guard: redirect if not logged in ──
+if (!isset($_SESSION['logged_in']) || $_SESSION['logged_in'] !== true) {
+    header("Location: login.php");
+    exit();
+}
+
+$username = htmlspecialchars($_SESSION['username']);
+?&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Members Only&lt;/title&gt;
+    &lt;link rel="stylesheet" href="../css/style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Welcome, &lt;?= $username ?&gt;!&lt;/h1&gt;
+    &lt;p&gt;This is the Members Only area. Only logged-in users can see this.&lt;/p&gt;
+    &lt;a href="logout.php"&gt;Log Out&lt;/a&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+                </div>
+              </div>
+              <div class="ex-panel" id="p12-logout">
+                <div class="code-block">
+                  <div class="code-block-label">
+                    <span>&#128196; logout.php</span>
+                    <button class="btn-copy" onclick="copyCode('code-logout',this)">&#128203; Copy</button>
+                  </div>
+                  <pre class="code-pre" id="code-logout">&lt;?php
+session_start();
+
+// Destroy all session data
+session_unset();
+session_destroy();
+
+// Redirect to login
+header("Location: login.php");
+exit();
+?&gt;</pre>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+  <div class="lightbox" id="lightbox">
+    <button class="lb-close" onclick="closeLightbox()">&#10005;</button>
+    <img id="lb-img" src="" alt=""/>
+    <div class="lb-caption" id="lb-caption"></div>
+  </div>
+  <script src="../js/main.js"></script>
+  <script>
+    let isLoggedIn = false;
+
+    function switchTab(btn, panelId) {
+      const card = btn.closest('.exercise-body');
+      card.querySelectorAll('.ex-tab-btn').forEach(b => b.classList.remove('active'));
+      card.querySelectorAll('.ex-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(panelId).classList.add('active');
+    }
+    function copyCode(id, btn) {
+      const text = document.getElementById(id).innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        btn.textContent = '✓ Copied!'; btn.classList.add('copied');
+        setTimeout(() => { btn.innerHTML = '📋 Copy'; btn.classList.remove('copied'); }, 2000);
+      });
+    }
+    function simulateLogin() { doSimLogin(); }
+    function doSimLogin() {
+      const u = document.getElementById('login-user') ? document.getElementById('login-user').value : 'admin';
+      const p = document.getElementById('login-pass') ? document.getElementById('login-pass').value : '1234';
+      if (u === 'admin' && p === '1234') {
+        setLoggedIn(true, u);
+      } else {
+        const err = document.getElementById('login-err');
+        if (err) err.style.display = 'block';
+      }
+    }
+    function doSimLogout() { setLoggedIn(false); }
+    function setLoggedIn(state, username) {
+      isLoggedIn = state;
+      document.getElementById('login-area').style.display = state ? 'none' : 'block';
+      document.getElementById('members-area').style.display = state ? 'block' : 'none';
+      const banner = document.getElementById('session-banner');
+      const icon = document.getElementById('session-icon');
+      const status = document.getElementById('session-status');
+      const msg = document.getElementById('session-msg');
+      const btn = document.getElementById('session-action-btn');
+      if (state) {
+        banner.style.background = 'rgba(52,211,153,.1)';
+        banner.style.borderColor = 'var(--green)';
+        icon.textContent = '🔓';
+        status.style.color = 'var(--green)';
+        status.textContent = 'Session Active';
+        msg.textContent = '$_SESSION["logged_in"] = true | User: ' + username;
+        btn.textContent = 'Simulate Logout 🔒';
+        btn.onclick = doSimLogout;
+        if (document.getElementById('logged-in-user')) document.getElementById('logged-in-user').textContent = username;
+      } else {
+        banner.style.background = 'rgba(108,142,245,.1)';
+        banner.style.borderColor = 'var(--accent)';
+        icon.textContent = '🔒';
+        status.style.color = 'var(--accent)';
+        status.textContent = 'Not Logged In';
+        msg.textContent = 'Log in below to access the Members Only area.';
+        btn.textContent = 'Simulate Login 🔑';
+        btn.onclick = simulateLogin;
+      }
+    }
+  </script>
+</body>
+</html>

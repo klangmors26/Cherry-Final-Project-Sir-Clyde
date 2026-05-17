@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CherryPortal — Home</title>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+  <!-- Mobile Topbar -->
+  <div class="mobile-topbar">
+    <button class="hamburger" onclick="toggleSidebar()">☰</button>
+    <span class="mobile-brand">CherryPortal</span>
+    <div style="width:28px"></div>
+  </div>
+
+  <div class="app-layout">
+
+    <!-- Overlay -->
+    <div class="sidebar-overlay" id="sidebar-overlay" onclick="closeSidebar()"></div>
+
+    <!-- ═══ SIDEBAR ═══ -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-brand">
+          <div class="logo-mark">🎓</div>
+          <span class="sidebar-brand-name">CherryPortal</span>
+        </div>
+        <div class="sidebar-user">
+          <div class="user-avatar" id="sb-avatar">C</div>
+          <div>
+            <div class="user-info-name" id="sb-name">Cherry Mae</div>
+            <div class="user-info-role">Student</div>
+          </div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">Menu</div>
+        <a class="nav-item" href="home.html">
+          <span class="nav-icon">🏠</span> Home
+        </a>
+
+        <div class="nav-section-label" style="margin-top:16px">HTML Activities</div>
+        <a class="nav-item" href="activities/activity1.html">
+          <span class="nav-icon">1</span> Activity 1
+        </a>
+        <a class="nav-item" href="activities/activity2.html">
+          <span class="nav-icon">2</span> Activity 2
+        </a>
+        <a class="nav-item" href="activities/activity3.html">
+          <span class="nav-icon">3</span> Activity 3
+        </a>
+        <a class="nav-item" href="activities/activity4.html">
+          <span class="nav-icon">4</span> Activity 4
+        </a>
+        <a class="nav-item" href="activities/activity5.html">
+          <span class="nav-icon">5</span> Activity 5
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="btn-logout" onclick="doLogout()">
+          <span class="nav-icon">↩</span> Log Out
+        </button>
+      </div>
+    </aside>
+
+    <!-- ═══ MAIN ═══ -->
+    <div class="main-wrap">
+      <div class="page-content">
+
+        <div class="home-tag">📚 Welcome </div>
+        <h1 class="home-title">I'm CHERRY MAE A. MORALES <span>Hello</span>!</h1>
+        <p class="home-desc">All the activities are here. Pick one from the sidebar or the cards below to get started.</p>
+
+        <div class="section-title">I. HTML &amp; Content</div>
+        <div class="quick-grid">
+          <a class="quick-card" href="activities/activity1.html">
+            <div class="qc-num">Activity 01</div>
+            <div class="qc-name">HTML Basics</div>
+            <span class="qc-arrow">→</span>
+          </a>
+          <a class="quick-card" href="activities/activity2.html">
+            <div class="qc-num">Activity 02</div>
+            <div class="qc-name">Text Exercises</div>
+            <span class="qc-arrow">→</span>
+          </a>
+          <a class="quick-card" href="activities/activity3.html">
+            <div class="qc-num">Activity 03</div>
+            <div class="qc-name">Text Formatting</div>
+            <span class="qc-arrow">→</span>
+          </a>
+          <a class="quick-card" href="activities/activity4.html">
+            <div class="qc-num">Activity 04</div>
+            <div class="qc-name">Link Exercises</div>
+            <span class="qc-arrow">→</span>
+          </a>
+          <a class="quick-card" href="activities/activity5.html">
+            <div class="qc-num">Activity 05</div>
+            <div class="qc-name">Image Exercises</div>
+            <span class="qc-arrow">→</span>
+          </a>
+        </div>
+
+        <div class="section-title" style="margin-top:28px;">II. CSS Design</div>
+        <div class="quick-grid">
+          <a class="quick-card" href="activities/activity6.html">
+            <div class="qc-num">Activity 06</div>
+            <div class="qc-name">CSS Margin</div>
+            <span class="qc-arrow">→</span>
+          </a>
+          <a class="quick-card" href="activities/activity7.html">
+            <div class="qc-num">Activity 07</div>
+            <div class="qc-name">CSS Padding (Left)</div>
+            <span class="qc-arrow">→</span>
+          </a>
+          <a class="quick-card" href="activities/activity8.html">
+            <div class="qc-num">Activity 08</div>
+            <div class="qc-name">CSS Outline</div>
+            <span class="qc-arrow">→</span>
+          </a>
+          <a class="quick-card" href="activities/activity9.html">
+            <div class="qc-num">Activity 09</div>
+            <div class="qc-name">CSS Table Styling</div>
+            <span class="qc-arrow">→</span>
+          </a>
+          <a class="quick-card" href="activities/activity10.html">
+            <div class="qc-num">Activity 10</div>
+            <div class="qc-name">CSS Dimensions</div>
+            <span class="qc-arrow">→</span>
+          </a>
+        </div>
+
+        <div class="section-title" style="margin-top:28px;">III. PHP &amp; MySQL</div>
+        <div class="quick-grid">
+          <a class="quick-card" href="activities/activity11.html">
+            <div class="qc-num">Activity 11</div>
+            <div class="qc-name">MySQL Database</div>
+            <span class="qc-arrow">→</span>
+          </a>
+          <a class="quick-card" href="activities/activity12.html">
+            <div class="qc-num">Activity 12</div>
+            <div class="qc-name">Members Only Session</div>
+            <span class="qc-arrow">→</span>
+          </a>
+        </div>
+
+      </div>
+    </div><!-- end main-wrap -->
+  </div><!-- end app-layout -->
+
+  <script src="js/main.js"></script>
+  <script>
+    // Set hero name from session
+    document.addEventListener('DOMContentLoaded', () => {
+      const name = sessionStorage.getItem('studentName') || 'Student';
+      const heroEl = document.getElementById('hero-name');
+      if (heroEl) heroEl.textContent = name;
+    });
+  </script>
+</body>
+</html>

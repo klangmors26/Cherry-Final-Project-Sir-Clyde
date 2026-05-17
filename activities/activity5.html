@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CherryPortal - Activity 5: HTML Images and Image Links</title>
+  <link rel="stylesheet" href="../css/style.css"/>
+</head>
+<body>
+    <div class="mobile-topbar">
+      <button class="hamburger" onclick="toggleSidebar()">&#9776;</button>
+      <span class="mobile-brand">Activity 5</span>
+      <div style="width:28px"></div>
+    </div>
+    <div class="app-layout">
+      <div class="sidebar-overlay" id="sidebar-overlay" onclick="closeSidebar()"></div>
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <div class="sidebar-brand">
+            <div class="logo-mark">&#127891;</div>
+            <span class="sidebar-brand-name">CherryPortal</span>
+          </div>
+          <div class="sidebar-user">
+            <div class="user-avatar" id="sb-avatar">C</div>
+            <div>
+              <div class="user-info-name" id="sb-name">Cherry Mae</div>
+              <div class="user-info-role">Student</div>
+            </div>
+          </div>
+        </div>
+        <nav class="sidebar-nav">
+          <div class="nav-section-label">Menu</div>
+          <a class="nav-item" href="../home.html"><span class="nav-icon">&#127968;</span> Home</a>
+          <div class="nav-section-label" style="margin-top:16px">HTML Activities</div>
+          <a class="nav-item" href="activity1.html"><span class="nav-icon">1</span> Activity 1</a>
+          <a class="nav-item" href="activity2.html"><span class="nav-icon">2</span> Activity 2</a>
+          <a class="nav-item" href="activity3.html"><span class="nav-icon">3</span> Activity 3</a>
+          <a class="nav-item" href="activity4.html"><span class="nav-icon">4</span> Activity 4</a>
+          <a class="nav-item active" href="activity5.html"><span class="nav-icon">5</span> Activity 5</a>
+        </nav>
+        <div class="sidebar-footer">
+          <button class="btn-logout" onclick="doLogout()"><span class="nav-icon">&#8617;</span> Log Out</button>
+        </div>
+      </aside>
+      <div class="main-wrap">
+        <div class="page-content">
+          <div class="act-page-header">
+            <div class="act-page-num">5</div>
+            <div>
+              <div class="act-page-title">HTML Images and Image Links</div>
+              <div class="act-page-sub">Display images, add borders, link images to URLs, and self-linking images.</div>
+            </div>
+          </div>
+          <div class="exercise-list">
+            <div class="exercise-card">
+              <div class="exercise-header" onclick="toggleExercise(this)">
+                <span class="ex-badge">Exercise A</span>
+                <div>
+                  <div class="ex-title">Five Different Images</div>
+                  <div class="ex-sub">Display five different images. Skip two lines between each image. Each image should have a title.</div>
+                </div>
+                <span class="ex-chevron">&#9660;</span>
+              </div>
+              <div class="exercise-body">
+                <div class="ex-tabs">
+                  <button class="ex-tab-btn active" onclick="switchTab(this,'act5-ex1-preview')">&#128247; Output</button>
+                  <button class="ex-tab-btn" onclick="switchTab(this,'act5-ex1-code')">&#128196; Code</button>
+                </div>
+                <div class="ex-panel active" id="act5-ex1-preview">
+                  <div class="ss-grid">
+              <div class="ss-item" onclick="openLightbox('../images/activity5/act5-1.png','act5-1.html — Mountain, Ocean, Forest, City, Flower')">
+                <img src="../images/activity5/act5-1.png" alt="act5-1.html — Mountain, Ocean, Forest, City, Flower" loading="lazy"/>
+                <div class="ss-caption">act5-1.html — Mountain, Ocean, Forest, City, Flower</div>
+              </div>
+                  </div>
+                </div>
+                <div class="ex-panel" id="act5-ex1-code">
+            <div class="code-block">
+              <div class="code-block-label">
+                <span>&#128196; HTML Source Code</span>
+                <button class="btn-copy" onclick="copyCode('code-act5-ex1', this)">&#128203; Copy</button>
+              </div>
+              <pre class="code-pre" id="code-act5-ex1">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;Five Images Display&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Five Different Images&lt;/h1&gt;
+    
+    &lt;h2&gt;Image 1: Mountain Landscape&lt;/h2&gt;
+    &lt;img src=&quot;download.jfif&quot; alt=&quot;Mountain Landscape&quot; width=&quot;400&quot; height=&quot;300&quot;&gt;
+    &lt;br&gt;&lt;br&gt;
+    
+    &lt;h2&gt;Image 2: Ocean Sunset&lt;/h2&gt;
+    &lt;img src=&quot;download (1).jfif&quot; alt=&quot;Ocean Sunset&quot; width=&quot;400&quot; height=&quot;300&quot;&gt;
+    &lt;br&gt;&lt;br&gt;
+    
+    &lt;h2&gt;Image 3: Forest Path&lt;/h2&gt;
+    &lt;img src=&quot;download (2).jfif&quot; alt=&quot;Forest Path&quot; width=&quot;400&quot; height=&quot;300&quot;&gt;
+    &lt;br&gt;&lt;br&gt;
+    
+    &lt;h2&gt;Image 4: City Skyline&lt;/h2&gt;
+    &lt;img src=&quot;download (3).jfif&quot; alt=&quot;City Skyline&quot; width=&quot;400&quot; height=&quot;300&quot;&gt;
+    &lt;br&gt;&lt;br&gt;
+    
+    &lt;h2&gt;Image 5: Flower Field&lt;/h2&gt;
+    &lt;img src=&quot;images.jfif&quot; alt=&quot;Flower Field&quot; width=&quot;400&quot; height=&quot;300&quot;&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </div>
+                </div>
+              </div>
+            </div>
+            <div class="exercise-card">
+              <div class="exercise-header" onclick="toggleExercise(this)">
+                <span class="ex-badge">Exercise B</span>
+                <div>
+                  <div class="ex-title">Image with Border</div>
+                  <div class="ex-sub">Display an image that has a border of size 2, a width of 200, and a height of 200.</div>
+                </div>
+                <span class="ex-chevron">&#9660;</span>
+              </div>
+              <div class="exercise-body">
+                <div class="ex-tabs">
+                  <button class="ex-tab-btn active" onclick="switchTab(this,'act5-ex2-preview')">&#128247; Output</button>
+                  <button class="ex-tab-btn" onclick="switchTab(this,'act5-ex2-code')">&#128196; Code</button>
+                </div>
+                <div class="ex-panel active" id="act5-ex2-preview">
+                  <div class="ss-grid">
+              <div class="ss-item" onclick="openLightbox('../images/activity5/act5-2.png','act5-2.html — Flower image with solid border')">
+                <img src="../images/activity5/act5-2.png" alt="act5-2.html — Flower image with solid border" loading="lazy"/>
+                <div class="ss-caption">act5-2.html — Flower image with solid border</div>
+              </div>
+                  </div>
+                </div>
+                <div class="ex-panel" id="act5-ex2-code">
+            <div class="code-block">
+              <div class="code-block-label">
+                <span>&#128196; HTML Source Code</span>
+                <button class="btn-copy" onclick="copyCode('code-act5-ex2', this)">&#128203; Copy</button>
+              </div>
+              <pre class="code-pre" id="code-act5-ex2">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;Image with Border&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;h1&gt;Image with Border&lt;/h1&gt;
+
+&lt;img src=&quot;images.jfif&quot; 
+     width=&quot;200&quot; 
+     height=&quot;200&quot; 
+     style=&quot;border:2px solid black;&quot; 
+     alt=&quot;Bordered Image&quot;&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </div>
+                </div>
+              </div>
+            </div>
+            <div class="exercise-card">
+              <div class="exercise-header" onclick="toggleExercise(this)">
+                <span class="ex-badge">Exercise C</span>
+                <div>
+                  <div class="ex-title">Clickable Image to Google</div>
+                  <div class="ex-sub">Display an image that when clicked will link to a search engine of your choice (should be opened in a
+new window).</div>
+                </div>
+                <span class="ex-chevron">&#9660;</span>
+              </div>
+              <div class="exercise-body">
+                <div class="ex-tabs">
+                  <button class="ex-tab-btn active" onclick="switchTab(this,'act5-ex3-preview')">&#128247; Output</button>
+                  <button class="ex-tab-btn" onclick="switchTab(this,'act5-ex3-code')">&#128196; Code</button>
+                </div>
+                <div class="ex-panel active" id="act5-ex3-preview">
+                  <div class="ss-grid">
+              <div class="ss-item" onclick="openLightbox('../images/activity5/act5-3-1.png','act5-3.html — Flower image as link')">
+                <img src="../images/activity5/act5-3-1.png" alt="act5-3.html — Flower image as link" loading="lazy"/>
+                <div class="ss-caption">act5-3.html — Flower image as link</div>
+              </div>
+              <div class="ss-item" onclick="openLightbox('../images/activity5/act5-3.png','Result — Google opens in new tab when image is clicked')">
+                <img src="../images/activity5/act5-3.png" alt="Result — Google opens in new tab when image is clicked" loading="lazy"/>
+                <div class="ss-caption">Result — Google opens in new tab when image is clicked</div>
+              </div>
+                  </div>
+                </div>
+                <div class="ex-panel" id="act5-ex3-code">
+            <div class="code-block">
+              <div class="code-block-label">
+                <span>&#128196; HTML Source Code</span>
+                <button class="btn-copy" onclick="copyCode('code-act5-ex3', this)">&#128203; Copy</button>
+              </div>
+              <pre class="code-pre" id="code-act5-ex3">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;Clickable Image to Search Engine&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;h1&gt;Click Image to Go to Google&lt;/h1&gt;
+
+&lt;a href=&quot;https://www.google.com&quot; target=&quot;_blank&quot;&gt;
+    &lt;img src=&quot;https://via.placeholder.com/150&quot; alt=&quot;Google Image&quot;&gt;
+&lt;/a&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </div>
+                </div>
+              </div>
+            </div>
+            <div class="exercise-card">
+              <div class="exercise-header" onclick="toggleExercise(this)">
+                <span class="ex-badge">Exercise D</span>
+                <div>
+                  <div class="ex-title">Image Linking to Itself</div>
+                  <div class="ex-sub">Display an image that when clicked will link to itself and will display the image in the browser by itself.</div>
+                </div>
+                <span class="ex-chevron">&#9660;</span>
+              </div>
+              <div class="exercise-body">
+                <div class="ex-tabs">
+                  <button class="ex-tab-btn active" onclick="switchTab(this,'act5-ex4-preview')">&#128247; Output</button>
+                  <button class="ex-tab-btn" onclick="switchTab(this,'act5-ex4-code')">&#128196; Code</button>
+                </div>
+                <div class="ex-panel active" id="act5-ex4-preview">
+                  <div class="ss-grid">
+              <div class="ss-item" onclick="openLightbox('../images/activity5/act5-4-1.png','act5-4.html — Garden image with self-link')">
+                <img src="../images/activity5/act5-4-1.png" alt="act5-4.html — Garden image with self-link" loading="lazy"/>
+                <div class="ss-caption">act5-4.html — Garden image with self-link</div>
+              </div>
+              <div class="ss-item" onclick="openLightbox('../images/activity5/act5-4.png','Result — Full image opens in browser tab')">
+                <img src="../images/activity5/act5-4.png" alt="Result — Full image opens in browser tab" loading="lazy"/>
+                <div class="ss-caption">Result — Full image opens in browser tab</div>
+              </div>
+                  </div>
+                </div>
+                <div class="ex-panel" id="act5-ex4-code">
+            <div class="code-block">
+              <div class="code-block-label">
+                <span>&#128196; HTML Source Code</span>
+                <button class="btn-copy" onclick="copyCode('code-act5-ex4', this)">&#128203; Copy</button>
+              </div>
+              <pre class="code-pre" id="code-act5-ex4">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;Image Linking to Itself&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;h1&gt;Click Image to Open It Alone&lt;/h1&gt;
+
+&lt;a href=&quot;https://tse2.mm.bing.net/th/id/OIP.u6EixsAGpN-RXr9d4O28jwHaEo?pid=Api&amp;P=0&amp;h=220&quot; target=&quot;_blank&quot;&gt;
+    &lt;img src=&quot;https://tse2.mm.bing.net/th/id/OIP.u6EixsAGpN-RXr9d4O28jwHaEo?pid=Api&amp;P=0&amp;h=220&quot; alt=&quot;Self Link Image&quot;&gt;
+&lt;/a&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+      <button class="lb-close" onclick="closeLightbox()">&#10005;</button>
+      <img id="lb-img" src="" alt=""/>
+      <div class="lb-caption" id="lb-caption"></div>
+    </div>
+  <script src="../js/main.js"></script>
+  <script>
+    function switchTab(btn, panelId) {
+      const card = btn.closest('.exercise-body');
+      card.querySelectorAll('.ex-tab-btn').forEach(b => b.classList.remove('active'));
+      card.querySelectorAll('.ex-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(panelId).classList.add('active');
+    }
+    function copyCode(id, btn) {
+      const text = document.getElementById(id).innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        btn.textContent = '&#10003; Copied!';
+        btn.classList.add('copied');
+        setTimeout(() => { btn.innerHTML = '&#128203; Copy'; btn.classList.remove('copied'); }, 2000);
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CherryPortal - Activity 3: HTML Advanced Text Elements</title>
+  <link rel="stylesheet" href="../css/style.css"/>
+</head>
+<body>
+    <div class="mobile-topbar">
+      <button class="hamburger" onclick="toggleSidebar()">&#9776;</button>
+      <span class="mobile-brand">Activity 3</span>
+      <div style="width:28px"></div>
+    </div>
+    <div class="app-layout">
+      <div class="sidebar-overlay" id="sidebar-overlay" onclick="closeSidebar()"></div>
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <div class="sidebar-brand">
+            <div class="logo-mark">&#127891;</div>
+            <span class="sidebar-brand-name">CherryPortal</span>
+          </div>
+          <div class="sidebar-user">
+            <div class="user-avatar" id="sb-avatar">C</div>
+            <div>
+              <div class="user-info-name" id="sb-name">Cherry Mae</div>
+              <div class="user-info-role">Student</div>
+            </div>
+          </div>
+        </div>
+        <nav class="sidebar-nav">
+          <div class="nav-section-label">Menu</div>
+          <a class="nav-item" href="../home.html"><span class="nav-icon">&#127968;</span> Home</a>
+          <div class="nav-section-label" style="margin-top:16px">HTML Activities</div>
+          <a class="nav-item" href="activity1.html"><span class="nav-icon">1</span> Activity 1</a>
+          <a class="nav-item" href="activity2.html"><span class="nav-icon">2</span> Activity 2</a>
+          <a class="nav-item active" href="activity3.html"><span class="nav-icon">3</span> Activity 3</a>
+          <a class="nav-item" href="activity4.html"><span class="nav-icon">4</span> Activity 4</a>
+          <a class="nav-item" href="activity5.html"><span class="nav-icon">5</span> Activity 5</a>
+          <div class="nav-section-label" style="margin-top:16px">CSS Activities</div>
+          <a class="nav-item" href="activity6.html"><span class="nav-icon">6</span> Activity 6</a>
+          <a class="nav-item" href="activity7.html"><span class="nav-icon">7</span> Activity 7</a>
+          <a class="nav-item" href="activity8.html"><span class="nav-icon">8</span> Activity 8</a>
+          <a class="nav-item" href="activity9.html"><span class="nav-icon">9</span> Activity 9</a>
+          <a class="nav-item" href="activity10.html"><span class="nav-icon">10</span> Activity 10</a>
+          <div class="nav-section-label" style="margin-top:16px">PHP &amp; MySQL</div>
+          <a class="nav-item" href="activity11.html"><span class="nav-icon">11</span> Activity 11</a>
+          <a class="nav-item" href="activity12.html"><span class="nav-icon">12</span> Activity 12</a>
+        </nav>
+        <div class="sidebar-footer">
+          <button class="btn-logout" onclick="doLogout()"><span class="nav-icon">&#8617;</span> Log Out</button>
+        </div>
+      </aside>
+      <div class="main-wrap">
+        <div class="page-content">
+          <div class="act-page-header">
+            <div class="act-page-num">3</div>
+            <div>
+              <div class="act-page-title">HTML Advanced Text Elements</div>
+              <div class="act-page-sub">Superscript, subscript, lists, preformatted text, quotes, del/ins, definitions, and addresses.</div>
+            </div>
+          </div>
+          <div class="exercise-list">
+            <div class="exercise-card">
+              <div class="exercise-header" onclick="toggleExercise(this)">
+                <span class="ex-badge">Exercise A</span>
+                <div>
+                  <div class="ex-title">Squares of Numbers 1-20</div>
+                  <div class="ex-sub">Print the squares of the numbers 1 - 20. Each number should be on a separate line, next to it the
+number 2 superscripted, an equal sign and the result. (Example: 102 = 100)</div>
+                </div>
+                <span class="ex-chevron">&#9660;</span>
+              </div>
+              <div class="exercise-body">
+                <div class="ex-tabs">
+                  <button class="ex-tab-btn active" onclick="switchTab(this,'act3-ex1-preview')">&#128247; Output</button>
+                  <button class="ex-tab-btn" onclick="switchTab(this,'act3-ex1-code')">&#128196; Code</button>
+                </div>
+                <div class="ex-panel active" id="act3-ex1-preview">
+                  <div class="ss-grid">
+              <div class="ss-item" onclick="openLightbox('../images/activity3/act3-1.png','act3-1.html — 1 squared to 20 squared')">
+                <img src="../images/activity3/act3-1.png" alt="act3-1.html — 1 squared to 20 squared" loading="lazy"/>
+                <div class="ss-caption">act3-1.html — 1 squared to 20 squared</div>
+              </div>
+                  </div>
+                </div>
+                <div class="ex-panel" id="act3-ex1-code">
+            <div class="code-block">
+              <div class="code-block-label">
+                <span>&#128196; HTML Source Code</span>
+                <button class="btn-copy" onclick="copyCode('code-act3-ex1', this)">&#128203; Copy</button>
+              </div>
+              <pre class="code-pre" id="code-act3-ex1">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;body&gt;
+
+&lt;h1&gt;Squares of Numbers 1 - 20&lt;/h1&gt;
+
+&lt;p&gt;
+1&lt;sup&gt;2&lt;/sup&gt; = 1&lt;br&gt;
+2&lt;sup&gt;2&lt;/sup&gt; = 4&lt;br&gt;
+3&lt;sup&gt;2&lt;/sup&gt; = 9&lt;br&gt;
+4&lt;sup&gt;2&lt;/sup&gt; = 16&lt;br&gt;
+5&lt;sup&gt;2&lt;/sup&gt; = 25&lt;br&gt;
+6&lt;sup&gt;2&lt;/sup&gt; = 36&lt;br&gt;
+7&lt;sup&gt;2&lt;/sup&gt; = 49&lt;br&gt;
+8&lt;sup&gt;2&lt;/sup&gt; = 64&lt;br&gt;
+9&lt;sup&gt;2&lt;/sup&gt; = 81&lt;br&gt;
+10&lt;sup&gt;2&lt;/sup&gt; = 100&lt;br&gt;
+11&lt;sup&gt;2&lt;/sup&gt; = 121&lt;br&gt;
+12&lt;sup&gt;2&lt;/sup&gt; = 144&lt;br&gt;
+13&lt;sup&gt;2&lt;/sup&gt; = 169&lt;br&gt;
+14&lt;sup&gt;2&lt;/sup&gt; = 196&lt;br&gt;
+15&lt;sup&gt;2&lt;/sup&gt; = 225&lt;br&gt;
+16&lt;sup&gt;2&lt;/sup&gt; = 256&lt;br&gt;
+17&lt;sup&gt;2&lt;/sup&gt; = 289&lt;br&gt;
+18&lt;sup&gt;2&lt;/sup&gt; = 324&lt;br&gt;
+19&lt;sup&gt;2&lt;/sup&gt; = 361&lt;br&gt;
+20&lt;sup&gt;2&lt;/sup&gt; = 400
+&lt;/p&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </div>
+                </div>
+              </div>
+            </div>
+            <div class="exercise-card">
+              <div class="exercise-header" onclick="toggleExercise(this)">
+                <span class="ex-badge">Exercise B</span>
+                <div>
+                  <div class="ex-title">Alphabetized Name List</div>
+                  <div class="ex-sub">Prints 10 names with a line break between each name. The list should be alphabetized, and to do this
+place a subscripted number next to each name based on where it will go in the alphabetized list.
+(Example: Alan1). Print first, the unalphabetized list with a subscript number next to each name, then
+the alphabetized list. Both lists should have an h1 level heading.</div>
+                </div>
+                <span class="ex-chevron">&#9660;</span>
+              </div>
+              <div class="exercise-body">
+                <div class="ex-tabs">
+                  <button class="ex-tab-btn active" onclick="switchTab(this,'act3-ex2-preview')">&#128247; Output</button>
+                  <button class="ex-tab-btn" onclick="switchTab(this,'act3-ex2-code')">&#128196; Code</button>
+                </div>
+                <div class="ex-panel active" id="act3-ex2-preview">
+                  <div class="ss-grid">
+              <div class="ss-item" onclick="openLightbox('../images/activity3/act3-2.png','act3-2.html — Unalphabetized and alphabetized lists')">
+                <img src="../images/activity3/act3-2.png" alt="act3-2.html — Unalphabetized and alphabetized lists" loading="lazy"/>
+                <div class="ss-caption">act3-2.html — Unalphabetized and alphabetized lists</div>
+              </div>
+                  </div>
+                </div>
+                <div class="ex-panel" id="act3-ex2-code">
+            <div class="code-block">
+              <div class="code-block-label">
+                <span>&#128196; HTML Source Code</span>
+                <button class="btn-copy" onclick="copyCode('code-act3-ex2', this)">&#128203; Copy</button>
+              </div>
+              <pre class="code-pre" id="code-act3-ex2">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;body&gt;
+&lt;h1&gt;Unalphabetized List&lt;/h1&gt;
+&lt;p&gt;
+Sophia&lt;sub&gt;9&lt;/sub&gt;&lt;br&gt;
+Alan&lt;sub&gt;1&lt;/sub&gt;&lt;br&gt;
+Mark&lt;sub&gt;7&lt;/sub&gt;&lt;br&gt;
+Brian&lt;sub&gt;2&lt;/sub&gt;&lt;br&gt;
+Carla&lt;sub&gt;3&lt;/sub&gt;&lt;br&gt;
+David&lt;sub&gt;4&lt;/sub&gt;&lt;br&gt;
+Grace&lt;sub&gt;5&lt;/sub&gt;&lt;br&gt;
+Liam&lt;sub&gt;6&lt;/sub&gt;&lt;br&gt;
+Noah&lt;sub&gt;8&lt;/sub&gt;&lt;br&gt;
+Zoe&lt;sub&gt;10&lt;/sub&gt;
+&lt;/p&gt;
+&lt;h1&gt;Alphabetized List&lt;/h1&gt;
+&lt;p&gt;
+Alan&lt;sub&gt;1&lt;/sub&gt;&lt;br&gt;
+Brian&lt;sub&gt;2&lt;/sub&gt;&lt;br&gt;
+Carla&lt;sub&gt;3&lt;/sub&gt;&lt;br&gt;
+David&lt;sub&gt;4&lt;/sub&gt;&lt;br&gt;
+Grace&lt;sub&gt;5&lt;/sub&gt;&lt;br&gt;
+Liam&lt;sub&gt;6&lt;/sub&gt;&lt;br&gt;
+Mark&lt;sub&gt;7&lt;/sub&gt;&lt;br&gt;
+Noah&lt;sub&gt;8&lt;/sub&gt;&lt;br&gt;
+Sophia&lt;sub&gt;9&lt;/sub&gt;&lt;br&gt;
+Zoe&lt;sub&gt;10&lt;/sub&gt;
+&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </div>
+                </div>
+              </div>
+            </div>
+            <div class="exercise-card">
+              <div class="exercise-header" onclick="toggleExercise(this)">
+                <span class="ex-badge">Exercise C</span>
+                <div>
+                  <div class="ex-title">Indented Paragraphs</div>
+                  <div class="ex-sub">Print two paragraphs that are both indented using the &nbsp; command.</div>
+                </div>
+                <span class="ex-chevron">&#9660;</span>
+              </div>
+              <div class="exercise-body">
+                <div class="ex-tabs">
+                  <button class="ex-tab-btn active" onclick="switchTab(this,'act3-ex3-preview')">&#128247; Output</button>
+                  <button class="ex-tab-btn" onclick="switchTab(this,'act3-ex3-code')">&#128196; Code</button>
+                </div>
+                <div class="ex-panel active" id="act3-ex3-preview">
+                  <div class="ss-grid">
+              <div class="ss-item" onclick="openLightbox('../images/activity3/act3-3.png','act3-3.html — Two indented paragraphs')">
+                <img src="../images/activity3/act3-3.png" alt="act3-3.html — Two indented paragraphs" loading="lazy"/>
+                <div class="ss-caption">act3-3.html — Two indented paragraphs</div>
+              </div>
+                  </div>
+                </div>
+                <div class="ex-panel" id="act3-ex3-code">
+            <div class="code-block">
+              <div class="code-block-label">
+                <span>&#128196; HTML Source Code</span>
+                <button class="btn-copy" onclick="copyCode('code-act3-ex3', this)">&#128203; Copy</button>
+              </div>
+              <pre class="code-pre" id="code-act3-ex3">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;body&gt;
+
+&lt;h1&gt;Indented Paragraphs&lt;/h1&gt;
+
+&lt;p&gt;
+&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;This is the first indented paragraph using the non-breaking space command.
+&lt;/p&gt;
+
+&lt;p&gt;
+&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;This is the second indented paragraph created the same way.
+&lt;/p&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </div>
+                </div>
+              </div>
+            </div>
+            <div class="exercise-card">
+              <div class="exercise-header" onclick="toggleExercise(this)">
+                <span class="ex-badge">Exercise D</span>
+                <div>
+                  <div class="ex-title">Ordered and Unordered Lists</div>
+                  <div class="ex-sub">Print two lists with any information you want. One list should be an ordered list, the other list should
+be an unordered list.</div>
+                </div>
+                <span class="ex-chevron">&#9660;</span>
+              </div>
+              <div class="exercise-body">
+                <div class="ex-tabs">
+                  <button class="ex-tab-btn active" onclick="switchTab(this,'act3-ex4-preview')">&#128247; Output</button>
+                  <button class="ex-tab-btn" onclick="switchTab(this,'act3-ex4-code')">&#128196; Code</button>
+                </div>
+                <div class="ex-panel active" id="act3-ex4-preview">
+                  <div class="ss-grid">
+              <div class="ss-item" onclick="openLightbox('../images/activity3/act3-4.png','act3-4.html — School supplies ol and hobbies ul')">
+                <img src="../images/activity3/act3-4.png" alt="act3-4.html — School supplies ol and hobbies ul" loading="lazy"/>
+                <div class="ss-caption">act3-4.html — School supplies ol and hobbies ul</div>
+              </div>
+                  </div>
+                </div>
+                <div class="ex-panel" id="act3-ex4-code">
+            <div class="code-block">
+              <div class="code-block-label">
+                <span>&#128196; HTML Source Code</span>
+                <button class="btn-copy" onclick="copyCode('code-act3-ex4', this)">&#128203; Copy</button>
+              </div>
+              <pre class="code-pre" id="code-act3-ex4">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;body&gt;
+
+&lt;h1&gt;Lists&lt;/h1&gt;
+
+&lt;h3&gt;Ordered List&lt;/h3&gt;
+&lt;ol&gt;
+    &lt;li&gt;Notebook&lt;/li&gt;
+    &lt;li&gt;Pen&lt;/li&gt;
+    &lt;li&gt;Calculator&lt;/li&gt;
+    &lt;li&gt;Backpack&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;h3&gt;Unordered List&lt;/h3&gt;
+&lt;ul&gt;
+    &lt;li&gt;Travel&lt;/li&gt;
+    &lt;li&gt;Reading&lt;/li&gt;
+    &lt;li&gt;Study&lt;/li&gt;
+    &lt;li&gt;Exercise&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </div>
+                </div>
+              </div>
+            </div>
+            <div class="exercise-card">
+              <div class="exercise-header" onclick="toggleExercise(this)">
+                <span class="ex-badge">Exercise E</span>
+                <div>
+                  <div class="ex-title">Heading with Horizontal Rule</div>
+                  <div class="ex-sub">Print two lists with any information you want. One list should be an ordered list, the other list should
+be an unordered list.</div>
+                </div>
+                <span class="ex-chevron">&#9660;</span>
+              </div>
+              <div class="exercise-body">
+                <div class="ex-tabs">
+                  <button class="ex-tab-btn active" onclick="switchTab(this,'act3-ex5-preview')">&#128247; Output</button>
+                  <button class="ex-tab-btn" onclick="switchTab(this,'act3-ex5-code')">&#128196; Code</button>
+                </div>
+                <div class="ex-panel active" id="act3-ex5-preview">
+                  <div class="ss-grid">
+              <div class="ss-item" onclick="openLightbox('../images/activity3/act3-5.png','act3-5.html — Web Development heading with hr')">
+                <img src="../images/activity3/act3-5.png" alt="act3-5.html — Web Development heading with hr" loading="lazy"/>
+                <div class="ss-caption">act3-5.html — Web Development heading with hr</div>
+              </div>
+                  </div>
+                </div>
+                <div class="ex-panel" id="act3-ex5-code">
+            <div class="code-block">
+              <div class="code-block-label">
+                <span>&#128196; HTML Source Code</span>
+                <button class="btn-copy" onclick="copyCode('code-act3-ex5', this)">&#128203; Copy</button>
+              </div>
+              <pre class="code-pre" id="code-act3-ex5">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;body&gt;
+
+&lt;h1&gt;Web Development&lt;/h1&gt;
+&lt;hr width=&quot;100%&quot;&gt;
+
+&lt;p&gt;
+Web development focuses on building websites using HTML and formatting tools.
+&lt;/p&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </div>
+                </div>
+              </div>
+            </div>
+            <div class="exercise-card">
+              <div class="exercise-header" onclick="toggleExercise(this)">
+                <span class="ex-badge">Exercise F</span>
+                <div>
+                  <div class="ex-title">Preformatted Text</div>
+                  <div class="ex-sub">Print some preformatted text of your choosing. (hint: use the <pre> tag).</div>
+                </div>
+                <span class="ex-chevron">&#9660;</span>
+              </div>
+              <div class="exercise-body">
+                <div class="ex-tabs">
+                  <button class="ex-tab-btn active" onclick="switchTab(this,'act3-ex6-preview')">&#128247; Output</button>
+                  <button class="ex-tab-btn" onclick="switchTab(this,'act3-ex6-code')">&#128196; Code</button>
+                </div>
+                <div class="ex-panel active" id="act3-ex6-preview">
+                  <div class="ss-grid">
+              <div class="ss-item" onclick="openLightbox('../images/activity3/act3-6.png','act3-6.html — Student info and schedule in pre tag')">
+                <img src="../images/activity3/act3-6.png" alt="act3-6.html — Student info and schedule in pre tag" loading="lazy"/>
+                <div class="ss-caption">act3-6.html — Student info and schedule in pre tag</div>
+              </div>
+                  </div>
+                </div>
+                <div class="ex-panel" id="act3-ex6-code">
+            <div class="code-block">
+              <div class="code-block-label">
+                <span>&#128196; HTML Source Code</span>
+                <button class="btn-copy" onclick="copyCode('code-act3-ex6', this)">&#128203; Copy</button>
+              </div>
+              <pre class="code-pre" id="code-act3-ex6">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;body&gt;
+
+&lt;h1&gt;Preformatted Text Example&lt;/h1&gt;
+
+&lt;pre&gt;
+Name: Cherry Mae Morales
+Course: BSIT
+Year Level: 3rd Year
+
+Schedule:
+    Monday    - Math
+    Tuesday   - English
+    Wednesday - Science
+
+This text keeps its spacing,
+    alignment,
+        and line breaks exactly
+as typed.
+&lt;/pre&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </div>
+                </div>
+              </div>
+            </div>
+            <div class="exercise-card">
+              <div class="exercise-header" onclick="toggleExercise(this)">
+                <span class="ex-badge">Exercise G</span>
+                <div>
+                  <div class="ex-title">long quote and a short quote</div>
+                  <div class="ex-sub">Print a long quote and a short quote. Cite the author of each quote.</div>
+                </div>
+                <span class="ex-chevron">&#9660;</span>
+              </div>
+              <div class="exercise-body">
+                <div class="ex-tabs">
+                  <button class="ex-tab-btn active" onclick="switchTab(this,'act3-ex7-preview')">&#128247; Output</button>
+                  <button class="ex-tab-btn" onclick="switchTab(this,'act3-ex7-code')">&#128196; Code</button>
+                </div>
+                <div class="ex-panel active" id="act3-ex7-preview">
+                  <div class="ss-grid">
+              <div class="ss-item" onclick="openLightbox('../images/activity3/act3-7.png','act3-7.html — Quotes by Nelson Mandela and Francis Bacon')">
+                <img src="../images/activity3/act3-7.png" alt="act3-7.html — Quotes by Nelson Mandela and Francis Bacon" loading="lazy"/>
+                <div class="ss-caption">act3-7.html — Quotes by Nelson Mandela and Francis Bacon</div>
+              </div>
+                  </div>
+                </div>
+                <div class="ex-panel" id="act3-ex7-code">
+            <div class="code-block">
+              <div class="code-block-label">
+                <span>&#128196; HTML Source Code</span>
+                <button class="btn-copy" onclick="copyCode('code-act3-ex7', this)">&#128203; Copy</button>
+              </div>
+              <pre class="code-pre" id="code-act3-ex7">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;body&gt;
+
+&lt;h1&gt;Quotes&lt;/h1&gt;
+
+&lt;p&gt;
+&quot;Education is the most powerful weapon which you can use to change the world.a&quot;  
+— Nelson Mandela
+&lt;/p&gt;
+
+&lt;br&gt;
+
+&lt;p&gt;
+&quot;Knowledge is power.&quot;  
+— Francis Bacon
+&lt;/p&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </div>
+                </div>
+              </div>
+            </div>
+            <div class="exercise-card">
+              <div class="exercise-header" onclick="toggleExercise(this)">
+                <span class="ex-badge">Exercise H</span>
+                <div>
+                  <div class="ex-title">Deleted and Inserted Text</div>
+                  <div class="ex-sub">Print some deleted and inserted text of your choosing.</div>
+                </div>
+                <span class="ex-chevron">&#9660;</span>
+              </div>
+              <div class="exercise-body">
+                <div class="ex-tabs">
+                  <button class="ex-tab-btn active" onclick="switchTab(this,'act3-ex8-preview')">&#128247; Output</button>
+                  <button class="ex-tab-btn" onclick="switchTab(this,'act3-ex8-code')">&#128196; Code</button>
+                </div>
+                <div class="ex-panel active" id="act3-ex8-preview">
+                  <div class="ss-grid">
+              <div class="ss-item" onclick="openLightbox('../images/activity3/act3-8.png','act3-8.html — I enjoy sleeping (del) coding (ins)')">
+                <img src="../images/activity3/act3-8.png" alt="act3-8.html — I enjoy sleeping (del) coding (ins)" loading="lazy"/>
+                <div class="ss-caption">act3-8.html — I enjoy sleeping (del) coding (ins)</div>
+              </div>
+                  </div>
+                </div>
+                <div class="ex-panel" id="act3-ex8-code">
+            <div class="code-block">
+              <div class="code-block-label">
+                <span>&#128196; HTML Source Code</span>
+                <button class="btn-copy" onclick="copyCode('code-act3-ex8', this)">&#128203; Copy</button>
+              </div>
+              <pre class="code-pre" id="code-act3-ex8">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;body&gt;
+
+&lt;h1&gt;Deleted and Inserted Text&lt;/h1&gt;
+
+&lt;p&gt;
+I enjoy &lt;del&gt;sleeping&lt;/del&gt; &lt;ins&gt;coding&lt;/ins&gt;.
+&lt;/p&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </div>
+                </div>
+              </div>
+            </div>
+            <div class="exercise-card">
+              <div class="exercise-header" onclick="toggleExercise(this)">
+                <span class="ex-badge">Exercise I</span>
+                <div>
+                  <div class="ex-title">Definition List</div>
+                  <div class="ex-sub">Print a definition list with 5 items.</div>
+                </div>
+                <span class="ex-chevron">&#9660;</span>
+              </div>
+              <div class="exercise-body">
+                <div class="ex-tabs">
+                  <button class="ex-tab-btn active" onclick="switchTab(this,'act3-ex9-preview')">&#128247; Output</button>
+                  <button class="ex-tab-btn" onclick="switchTab(this,'act3-ex9-code')">&#128196; Code</button>
+                </div>
+                <div class="ex-panel active" id="act3-ex9-preview">
+                  <div class="ss-grid">
+              <div class="ss-item" onclick="openLightbox('../images/activity3/act3-9.png','act3-9.html — Definitions for HTML, CSS, CPU, RAM, URL')">
+                <img src="../images/activity3/act3-9.png" alt="act3-9.html — Definitions for HTML, CSS, CPU, RAM, URL" loading="lazy"/>
+                <div class="ss-caption">act3-9.html — Definitions for HTML, CSS, CPU, RAM, URL</div>
+              </div>
+                  </div>
+                </div>
+                <div class="ex-panel" id="act3-ex9-code">
+            <div class="code-block">
+              <div class="code-block-label">
+                <span>&#128196; HTML Source Code</span>
+                <button class="btn-copy" onclick="copyCode('code-act3-ex9', this)">&#128203; Copy</button>
+              </div>
+              <pre class="code-pre" id="code-act3-ex9">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;body&gt;
+
+&lt;h1&gt;Definition List&lt;/h1&gt;
+
+&lt;dl&gt;
+    &lt;dt&gt;HTML&lt;/dt&gt;
+    &lt;dd&gt;HyperText Markup Language&lt;/dd&gt;
+
+    &lt;dt&gt;CSS&lt;/dt&gt;
+    &lt;dd&gt;Cascading Style Sheets&lt;/dd&gt;
+
+    &lt;dt&gt;CPU&lt;/dt&gt;
+    &lt;dd&gt;Central Processing Unit&lt;/dd&gt;
+
+    &lt;dt&gt;RAM&lt;/dt&gt;
+    &lt;dd&gt;Random Access Memory&lt;/dd&gt;
+
+    &lt;dt&gt;URL&lt;/dt&gt;
+    &lt;dd&gt;Uniform Resource Locator&lt;/dd&gt;
+&lt;/dl&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </div>
+                </div>
+              </div>
+            </div>
+            <div class="exercise-card">
+              <div class="exercise-header" onclick="toggleExercise(this)">
+                <span class="ex-badge">Exercise J</span>
+                <div>
+                  <div class="ex-title">Address Element</div>
+                  <div class="ex-sub">Print two addresses in the same format used on the front of envelopes (senders address in top left
+corner, receivers address in the center).</div>
+                </div>
+                <span class="ex-chevron">&#9660;</span>
+              </div>
+              <div class="exercise-body">
+                <div class="ex-tabs">
+                  <button class="ex-tab-btn active" onclick="switchTab(this,'act3-ex10-preview')">&#128247; Output</button>
+                  <button class="ex-tab-btn" onclick="switchTab(this,'act3-ex10-code')">&#128196; Code</button>
+                </div>
+                <div class="ex-panel active" id="act3-ex10-preview">
+                  <div class="ss-grid">
+              <div class="ss-item" onclick="openLightbox('../images/activity3/act3-10.png','act3-10.html — Two addresses left and center aligned')">
+                <img src="../images/activity3/act3-10.png" alt="act3-10.html — Two addresses left and center aligned" loading="lazy"/>
+                <div class="ss-caption">act3-10.html — Two addresses left and center aligned</div>
+              </div>
+                  </div>
+                </div>
+                <div class="ex-panel" id="act3-ex10-code">
+            <div class="code-block">
+              <div class="code-block-label">
+                <span>&#128196; HTML Source Code</span>
+                <button class="btn-copy" onclick="copyCode('code-act3-ex10', this)">&#128203; Copy</button>
+              </div>
+              <pre class="code-pre" id="code-act3-ex10">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;body&gt;
+
+&lt;h1&gt;Addresses&lt;/h1&gt;
+
+&lt;p&gt;
+Cherry Mae Morales&lt;br&gt;
+Surigao del Sur&lt;br&gt;
+Philippines
+&lt;/p&gt;
+
+&lt;center&gt;
+&lt;p&gt;
+Mr. Juan Dela Cruz&lt;br&gt;
+Cebu City&lt;br&gt;
+Philippines
+&lt;/p&gt;
+&lt;/center&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </div>
+                </div>
+              </div>
+            </div>
+            <div class="exercise-card">
+              <div class="exercise-header" onclick="toggleExercise(this)">
+                <span class="ex-badge">Exercise K</span>
+                <div>
+                  <div class="ex-title">Acronyms and Abbreviations</div>
+                  <div class="ex-sub">Print ten acronyms and abbreviations of your choosing, each separated by two lines. Specify the data
+that the abbreviations and acronyms represent.</div>
+                </div>
+                <span class="ex-chevron">&#9660;</span>
+              </div>
+              <div class="exercise-body">
+                <div class="ex-tabs">
+                  <button class="ex-tab-btn active" onclick="switchTab(this,'act3-ex11-preview')">&#128247; Output</button>
+                  <button class="ex-tab-btn" onclick="switchTab(this,'act3-ex11-code')">&#128196; Code</button>
+                </div>
+                <div class="ex-panel active" id="act3-ex11-preview">
+                  <div class="ss-grid">
+              <div class="ss-item" onclick="openLightbox('../images/activity3/act3-11.png','act3-11.html — AI, NASA, HTTP, LOL, ASAP and more')">
+                <img src="../images/activity3/act3-11.png" alt="act3-11.html — AI, NASA, HTTP, LOL, ASAP and more" loading="lazy"/>
+                <div class="ss-caption">act3-11.html — AI, NASA, HTTP, LOL, ASAP and more</div>
+              </div>
+                  </div>
+                </div>
+                <div class="ex-panel" id="act3-ex11-code">
+            <div class="code-block">
+              <div class="code-block-label">
+                <span>&#128196; HTML Source Code</span>
+                <button class="btn-copy" onclick="copyCode('code-act3-ex11', this)">&#128203; Copy</button>
+              </div>
+              <pre class="code-pre" id="code-act3-ex11">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;Acronyms List&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Ten Acronyms and Abbreviations&lt;/h1&gt;
+    &lt;dl&gt;
+        &lt;dt&gt;AI&lt;/dt&gt;
+        &lt;dd&gt;Artificial Intelligence&lt;/dd&gt;
+        
+        &lt;dt&gt;NASA&lt;/dt&gt;
+        &lt;dd&gt;National Aeronautics and Space Administration&lt;/dd&gt;
+        
+        &lt;dt&gt;HTTP&lt;/dt&gt;
+        &lt;dd&gt;HyperText Transfer Protocol&lt;/dd&gt;
+        
+        &lt;dt&gt;LOL&lt;/dt&gt;
+        &lt;dd&gt;Laugh Out Loud&lt;/dd&gt;
+        
+        &lt;dt&gt;ASAP&lt;/dt&gt;
+        &lt;dd&gt;As Soon As Possible&lt;/dd&gt;
+        
+        &lt;dt&gt;FBI&lt;/dt&gt;
+        &lt;dd&gt;Federal Bureau of Investigation&lt;/dd&gt;
+        
+        &lt;dt&gt;CPU&lt;/dt&gt;
+        &lt;dd&gt;Central Processing Unit&lt;/dd&gt;
+        
+        &lt;dt&gt;DNA&lt;/dt&gt;
+        &lt;dd&gt;Deoxyribonucleic Acid&lt;/dd&gt;
+        
+        &lt;dt&gt;UNESCO&lt;/dt&gt;
+        &lt;dd&gt;United Nations Educational, Scientific and Cultural Organization&lt;/dd&gt;
+        
+        &lt;dt&gt;WiFi&lt;/dt&gt;
+        &lt;dd&gt;Wireless Fidelity&lt;/dd&gt;
+    &lt;/dl&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+      <button class="lb-close" onclick="closeLightbox()">&#10005;</button>
+      <img id="lb-img" src="" alt=""/>
+      <div class="lb-caption" id="lb-caption"></div>
+    </div>
+  <script src="../js/main.js"></script>
+  <script>
+    function switchTab(btn, panelId) {
+      const card = btn.closest('.exercise-body');
+      card.querySelectorAll('.ex-tab-btn').forEach(b => b.classList.remove('active'));
+      card.querySelectorAll('.ex-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(panelId).classList.add('active');
+    }
+    function copyCode(id, btn) {
+      const text = document.getElementById(id).innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        btn.textContent = '&#10003; Copied!';
+        btn.classList.add('copied');
+        setTimeout(() => { btn.innerHTML = '&#128203; Copy'; btn.classList.remove('copied'); }, 2000);
+      });
+    }
+  </script>
+</body>
+</html>

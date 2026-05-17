@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CherryPortal - Activity 4: HTML Hyperlinks</title>
+  <link rel="stylesheet" href="../css/style.css"/>
+</head>
+<body>
+    <div class="mobile-topbar">
+      <button class="hamburger" onclick="toggleSidebar()">&#9776;</button>
+      <span class="mobile-brand">Activity 4</span>
+      <div style="width:28px"></div>
+    </div>
+    <div class="app-layout">
+      <div class="sidebar-overlay" id="sidebar-overlay" onclick="closeSidebar()"></div>
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <div class="sidebar-brand">
+            <div class="logo-mark">&#127891;</div>
+            <span class="sidebar-brand-name">CherryPortal</span>
+          </div>
+          <div class="sidebar-user">
+            <div class="user-avatar" id="sb-avatar">C</div>
+            <div>
+              <div class="user-info-name" id="sb-name">Cherry Mae</div>
+              <div class="user-info-role">Student</div>
+            </div>
+          </div>
+        </div>
+        <nav class="sidebar-nav">
+          <div class="nav-section-label">Menu</div>
+          <a class="nav-item" href="../home.html"><span class="nav-icon">&#127968;</span> Home</a>
+          <div class="nav-section-label" style="margin-top:16px">HTML Activities</div>
+          <a class="nav-item" href="activity1.html"><span class="nav-icon">1</span> Activity 1</a>
+          <a class="nav-item" href="activity2.html"><span class="nav-icon">2</span> Activity 2</a>
+          <a class="nav-item" href="activity3.html"><span class="nav-icon">3</span> Activity 3</a>
+          <a class="nav-item active" href="activity4.html"><span class="nav-icon">4</span> Activity 4</a>
+          <a class="nav-item" href="activity5.html"><span class="nav-icon">5</span> Activity 5</a>
+          <div class="nav-section-label" style="margin-top:16px">CSS Activities</div>
+          <a class="nav-item" href="activity6.html"><span class="nav-icon">6</span> Activity 6</a>
+          <a class="nav-item" href="activity7.html"><span class="nav-icon">7</span> Activity 7</a>
+          <a class="nav-item" href="activity8.html"><span class="nav-icon">8</span> Activity 8</a>
+          <a class="nav-item" href="activity9.html"><span class="nav-icon">9</span> Activity 9</a>
+          <a class="nav-item" href="activity10.html"><span class="nav-icon">10</span> Activity 10</a>
+          <div class="nav-section-label" style="margin-top:16px">PHP &amp; MySQL</div>
+          <a class="nav-item" href="activity11.html"><span class="nav-icon">11</span> Activity 11</a>
+          <a class="nav-item" href="activity12.html"><span class="nav-icon">12</span> Activity 12</a>
+        </nav>
+        <div class="sidebar-footer">
+          <button class="btn-logout" onclick="doLogout()"><span class="nav-icon">&#8617;</span> Log Out</button>
+        </div>
+      </aside>
+      <div class="main-wrap">
+        <div class="page-content">
+          <div class="act-page-header">
+            <div class="act-page-num">4</div>
+            <div>
+              <div class="act-page-title">HTML Hyperlinks</div>
+              <div class="act-page-sub">External links, new window links, internal anchor navigation.</div>
+            </div>
+          </div>
+          <div class="exercise-list">
+            <div class="exercise-card">
+              <div class="exercise-header" onclick="toggleExercise(this)">
+                <span class="ex-badge">Exercise A</span>
+                <div>
+                  <div class="ex-title">Search Engine Links</div>
+                  <div class="ex-sub">Create some links to various search engines (google, yahoo, altavista, lycos, etc).</div>
+                </div>
+                <span class="ex-chevron">&#9660;</span>
+              </div>
+              <div class="exercise-body">
+                <div class="ex-tabs">
+                  <button class="ex-tab-btn active" onclick="switchTab(this,'act4-ex1-preview')">&#128247; Output</button>
+                  <button class="ex-tab-btn" onclick="switchTab(this,'act4-ex1-code')">&#128196; Code</button>
+                </div>
+                <div class="ex-panel active" id="act4-ex1-preview">
+                  <div class="ss-grid">
+              <div class="ss-item" onclick="openLightbox('../images/activity4/act4-1.png','act4-1.html — Google, Yahoo, AltaVista, Lycos, Bing')">
+                <img src="../images/activity4/act4-1.png" alt="act4-1.html — Google, Yahoo, AltaVista, Lycos, Bing" loading="lazy"/>
+                <div class="ss-caption">act4-1.html — Google, Yahoo, AltaVista, Lycos, Bing</div>
+              </div>
+                  </div>
+                </div>
+                <div class="ex-panel" id="act4-ex1-code">
+            <div class="code-block">
+              <div class="code-block-label">
+                <span>&#128196; HTML Source Code</span>
+                <button class="btn-copy" onclick="copyCode('code-act4-ex1', this)">&#128203; Copy</button>
+              </div>
+              <pre class="code-pre" id="code-act4-ex1">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;Search Engine Links&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;h1&gt;Search Engine Links&lt;/h1&gt;
+
+&lt;p&gt;&lt;a href=&quot;https://www.google.com&quot;&gt;Google&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://www.yahoo.com&quot;&gt;Yahoo&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://www.altavista.com&quot;&gt;AltaVista&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://www.lycos.com&quot;&gt;Lycos&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://www.bing.com&quot;&gt;Bing&lt;/a&gt;&lt;/p&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </div>
+                </div>
+              </div>
+            </div>
+            <div class="exercise-card">
+              <div class="exercise-header" onclick="toggleExercise(this)">
+                <span class="ex-badge">Exercise B</span>
+                <div>
+                  <div class="ex-title">External Links New Window</div>
+                  <div class="ex-sub">Create links to five different pages on five different websites that should all open in a new window.</div>
+                </div>
+                <span class="ex-chevron">&#9660;</span>
+              </div>
+              <div class="exercise-body">
+                <div class="ex-tabs">
+                  <button class="ex-tab-btn active" onclick="switchTab(this,'act4-ex2-preview')">&#128247; Output</button>
+                  <button class="ex-tab-btn" onclick="switchTab(this,'act4-ex2-code')">&#128196; Code</button>
+                </div>
+                <div class="ex-panel active" id="act4-ex2-preview">
+                  <div class="ss-grid">
+              <div class="ss-item" onclick="openLightbox('../images/activity4/act4-2.png','act4-2.html — Wikipedia, Stack Overflow, GitHub, Reddit, CNN')">
+                <img src="../images/activity4/act4-2.png" alt="act4-2.html — Wikipedia, Stack Overflow, GitHub, Reddit, CNN" loading="lazy"/>
+                <div class="ss-caption">act4-2.html — Wikipedia, Stack Overflow, GitHub, Reddit, CNN</div>
+              </div>
+                  </div>
+                </div>
+                <div class="ex-panel" id="act4-ex2-code">
+            <div class="code-block">
+              <div class="code-block-label">
+                <span>&#128196; HTML Source Code</span>
+                <button class="btn-copy" onclick="copyCode('code-act4-ex2', this)">&#128203; Copy</button>
+              </div>
+              <pre class="code-pre" id="code-act4-ex2">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;External Links (New Window)&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;h1&gt;External Links&lt;/h1&gt;
+
+&lt;p&gt;&lt;a href=&quot;https://www.wikipedia.org&quot; target=&quot;_blank&quot;&gt;Wikipedia&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://www.stackoverflow.com&quot; target=&quot;_blank&quot;&gt;Stack Overflow&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://www.github.com&quot; target=&quot;_blank&quot;&gt;GitHub&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://www.reddit.com&quot; target=&quot;_blank&quot;&gt;Reddit&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://www.cnn.com&quot; target=&quot;_blank&quot;&gt;CNN&lt;/a&gt;&lt;/p&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </div>
+                </div>
+              </div>
+            </div>
+            <div class="exercise-card">
+              <div class="exercise-header" onclick="toggleExercise(this)">
+                <span class="ex-badge">Exercise C</span>
+                <div>
+                  <div class="ex-title">Jump to Bottom</div>
+                  <div class="ex-sub">Create a page with a link at the top of it that when clicked will jump all the way to the bottom of the
+page.</div>
+                </div>
+                <span class="ex-chevron">&#9660;</span>
+              </div>
+              <div class="exercise-body">
+                <div class="ex-tabs">
+                  <button class="ex-tab-btn active" onclick="switchTab(this,'act4-ex3-preview')">&#128247; Output</button>
+                  <button class="ex-tab-btn" onclick="switchTab(this,'act4-ex3-code')">&#128196; Code</button>
+                </div>
+                <div class="ex-panel active" id="act4-ex3-preview">
+                  <div class="ss-grid">
+              <div class="ss-item" onclick="openLightbox('../images/activity4/act4-3.png','act4-3.html — Go to Bottom anchor link')">
+                <img src="../images/activity4/act4-3.png" alt="act4-3.html — Go to Bottom anchor link" loading="lazy"/>
+                <div class="ss-caption">act4-3.html — Go to Bottom anchor link</div>
+              </div>
+                  </div>
+                </div>
+                <div class="ex-panel" id="act4-ex3-code">
+            <div class="code-block">
+              <div class="code-block-label">
+                <span>&#128196; HTML Source Code</span>
+                <button class="btn-copy" onclick="copyCode('code-act4-ex3', this)">&#128203; Copy</button>
+              </div>
+              <pre class="code-pre" id="code-act4-ex3">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;Jump to Bottom&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;h1&gt;&lt;a href=&quot;#bottom&quot;&gt;Go to Bottom&lt;/a&gt;&lt;/h1&gt;
+
+&lt;p&gt;Some content here...&lt;/p&gt;
+&lt;p&gt;More content...&lt;/p&gt;
+&lt;p&gt;Keep scrolling...&lt;/p&gt;
+&lt;p&gt;Even more content...&lt;/p&gt;
+
+&lt;p id=&quot;bottom&quot;&gt;You have reached the bottom of the page!&lt;/p&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </div>
+                </div>
+              </div>
+            </div>
+            <div class="exercise-card">
+              <div class="exercise-header" onclick="toggleExercise(this)">
+                <span class="ex-badge">Exercise D</span>
+                <div>
+                  <div class="ex-title">Jump to Top</div>
+                  <div class="ex-sub">Create a page with a link at the bottom of it that when clicked will jump all the way to the top of the
+page.</div>
+                </div>
+                <span class="ex-chevron">&#9660;</span>
+              </div>
+              <div class="exercise-body">
+                <div class="ex-tabs">
+                  <button class="ex-tab-btn active" onclick="switchTab(this,'act4-ex4-preview')">&#128247; Output</button>
+                  <button class="ex-tab-btn" onclick="switchTab(this,'act4-ex4-code')">&#128196; Code</button>
+                </div>
+                <div class="ex-panel active" id="act4-ex4-preview">
+                  <div class="ss-grid">
+              <div class="ss-item" onclick="openLightbox('../images/activity4/act4-4.png','act4-4.html — Go to Top anchor link')">
+                <img src="../images/activity4/act4-4.png" alt="act4-4.html — Go to Top anchor link" loading="lazy"/>
+                <div class="ss-caption">act4-4.html — Go to Top anchor link</div>
+              </div>
+                  </div>
+                </div>
+                <div class="ex-panel" id="act4-ex4-code">
+            <div class="code-block">
+              <div class="code-block-label">
+                <span>&#128196; HTML Source Code</span>
+                <button class="btn-copy" onclick="copyCode('code-act4-ex4', this)">&#128203; Copy</button>
+              </div>
+              <pre class="code-pre" id="code-act4-ex4">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;Jump to Top&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;h1 id=&quot;top&quot;&gt;Welcome to the Top&lt;/h1&gt;
+
+&lt;p&gt;Some content here...&lt;/p&gt;
+&lt;p&gt;More content...&lt;/p&gt;
+&lt;p&gt;Keep scrolling...&lt;/p&gt;
+&lt;p&gt;Almost there...&lt;/p&gt;
+
+&lt;p&gt;&lt;a href=&quot;#top&quot;&gt;Go to Top&lt;/a&gt;&lt;/p&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </div>
+                </div>
+              </div>
+            </div>
+            <div class="exercise-card">
+              <div class="exercise-header" onclick="toggleExercise(this)">
+                <span class="ex-badge">Exercise E</span>
+                <div>
+                  <div class="ex-title">Two-Way Navigation</div>
+                  <div class="ex-sub">Create a page with a link at the top of it that when clicked will jump all the way to the bottom of the
+page. At the bottom of the page there should be a link to jump back to the top of the page.</div>
+                </div>
+                <span class="ex-chevron">&#9660;</span>
+              </div>
+              <div class="exercise-body">
+                <div class="ex-tabs">
+                  <button class="ex-tab-btn active" onclick="switchTab(this,'act4-ex5-preview')">&#128247; Output</button>
+                  <button class="ex-tab-btn" onclick="switchTab(this,'act4-ex5-code')">&#128196; Code</button>
+                </div>
+                <div class="ex-panel active" id="act4-ex5-preview">
+                  <div class="ss-grid">
+              <div class="ss-item" onclick="openLightbox('../images/activity4/act4-5.png','act4-5.html — Go to Bottom and Back to Top')">
+                <img src="../images/activity4/act4-5.png" alt="act4-5.html — Go to Bottom and Back to Top" loading="lazy"/>
+                <div class="ss-caption">act4-5.html — Go to Bottom and Back to Top</div>
+              </div>
+                  </div>
+                </div>
+                <div class="ex-panel" id="act4-ex5-code">
+            <div class="code-block">
+              <div class="code-block-label">
+                <span>&#128196; HTML Source Code</span>
+                <button class="btn-copy" onclick="copyCode('code-act4-ex5', this)">&#128203; Copy</button>
+              </div>
+              <pre class="code-pre" id="code-act4-ex5">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;Jump Top ↔ Bottom&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;h1 id=&quot;top&quot;&gt;&lt;a href=&quot;#bottom&quot;&gt;Go to Bottom&lt;/a&gt;&lt;/h1&gt;
+
+&lt;p&gt;Content line 1&lt;/p&gt;
+&lt;p&gt;Content line 2&lt;/p&gt;
+&lt;p&gt;Content line 3&lt;/p&gt;
+&lt;p&gt;Content line 4&lt;/p&gt;
+&lt;p&gt;Content line 5&lt;/p&gt;
+&lt;p&gt;Content line 6&lt;/p&gt;
+&lt;p&gt;Content line 7&lt;/p&gt;
+&lt;p&gt;Content line 8&lt;/p&gt;
+&lt;p&gt;Content line 9&lt;/p&gt;
+
+&lt;p id=&quot;bottom&quot;&gt;&lt;a href=&quot;#top&quot;&gt;Back to Top&lt;/a&gt;&lt;/p&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+      <button class="lb-close" onclick="closeLightbox()">&#10005;</button>
+      <img id="lb-img" src="" alt=""/>
+      <div class="lb-caption" id="lb-caption"></div>
+    </div>
+  <script src="../js/main.js"></script>
+  <script>
+    function switchTab(btn, panelId) {
+      const card = btn.closest('.exercise-body');
+      card.querySelectorAll('.ex-tab-btn').forEach(b => b.classList.remove('active'));
+      card.querySelectorAll('.ex-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(panelId).classList.add('active');
+    }
+    function copyCode(id, btn) {
+      const text = document.getElementById(id).innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        btn.textContent = '&#10003; Copied!';
+        btn.classList.add('copied');
+        setTimeout(() => { btn.innerHTML = '&#128203; Copy'; btn.classList.remove('copied'); }, 2000);
+      });
+    }
+  </script>
+</body>
+</html>

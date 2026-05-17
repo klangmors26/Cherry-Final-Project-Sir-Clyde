@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CherryPortal - Activity 6: CSS Margin</title>
+  <link rel="stylesheet" href="../css/style.css"/>
+</head>
+<body>
+  <div class="mobile-topbar">
+    <button class="hamburger" onclick="toggleSidebar()">&#9776;</button>
+    <span class="mobile-brand">Activity 6</span>
+    <div style="width:28px"></div>
+  </div>
+  <div class="app-layout">
+    <div class="sidebar-overlay" id="sidebar-overlay" onclick="closeSidebar()"></div>
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-brand">
+          <div class="logo-mark">&#127891;</div>
+          <span class="sidebar-brand-name">CherryPortal</span>
+        </div>
+        <div class="sidebar-user">
+          <div class="user-avatar" id="sb-avatar">C</div>
+          <div>
+            <div class="user-info-name" id="sb-name">Cherry Mae</div>
+            <div class="user-info-role">Student</div>
+          </div>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">Menu</div>
+        <a class="nav-item" href="../home.html"><span class="nav-icon">&#127968;</span> Home</a>
+        <div class="nav-section-label" style="margin-top:16px">HTML Activities</div>
+        <a class="nav-item" href="activity1.html"><span class="nav-icon">1</span> Activity 1</a>
+        <a class="nav-item" href="activity2.html"><span class="nav-icon">2</span> Activity 2</a>
+        <a class="nav-item" href="activity3.html"><span class="nav-icon">3</span> Activity 3</a>
+        <a class="nav-item" href="activity4.html"><span class="nav-icon">4</span> Activity 4</a>
+        <a class="nav-item" href="activity5.html"><span class="nav-icon">5</span> Activity 5</a>
+        <div class="nav-section-label" style="margin-top:16px">CSS Activities</div>
+        <a class="nav-item active" href="activity6.html"><span class="nav-icon">6</span> Activity 6</a>
+        <a class="nav-item" href="activity7.html"><span class="nav-icon">7</span> Activity 7</a>
+        <a class="nav-item" href="activity8.html"><span class="nav-icon">8</span> Activity 8</a>
+        <a class="nav-item" href="activity9.html"><span class="nav-icon">9</span> Activity 9</a>
+        <a class="nav-item" href="activity10.html"><span class="nav-icon">10</span> Activity 10</a>
+        <div class="nav-section-label" style="margin-top:16px">PHP &amp; MySQL</div>
+        <a class="nav-item" href="activity11.html"><span class="nav-icon">11</span> Activity 11</a>
+        <a class="nav-item" href="activity12.html"><span class="nav-icon">12</span> Activity 12</a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="btn-logout" onclick="doLogout()"><span class="nav-icon">&#8617;</span> Log Out</button>
+      </div>
+    </aside>
+    <div class="main-wrap">
+      <div class="page-content">
+        <div class="act-page-header">
+          <div class="act-page-num">6</div>
+          <div>
+            <div class="act-page-title">CSS Margin</div>
+            <div class="act-page-sub">Control spacing outside elements using CSS margin properties.</div>
+          </div>
+        </div>
+
+        <!-- Live Demo -->
+        <div class="act-content-card" style="margin-bottom:20px;">
+          <h3>&#9654; Live Interactive Demo</h3>
+          <p style="color:var(--muted2);font-size:14px;margin-bottom:18px;">Adjust the margin values below and see the changes in real time.</p>
+          <div style="display:flex;gap:16px;flex-wrap:wrap;margin-bottom:18px;">
+            <label style="font-size:13px;color:var(--muted2);">margin-top: <input type="range" min="0" max="80" value="50" id="mt" oninput="updateMargin()" style="vertical-align:middle;width:100px"> <span id="mt-val">50</span>px</label>
+            <label style="font-size:13px;color:var(--muted2);">margin-bottom: <input type="range" min="0" max="80" value="50" id="mb" oninput="updateMargin()" style="vertical-align:middle;width:100px"> <span id="mb-val">50</span>px</label>
+          </div>
+          <div style="background:#0a0d14;border:1px solid var(--border);border-radius:10px;padding:24px;min-height:300px;">
+            <div id="demo-outer" style="background:#1f2334;border:2px dashed #5e6785;border-radius:8px;padding:4px;">
+              <div style="font-size:11px;color:#5e6785;text-align:center;padding:4px;">Parent Container</div>
+              <div style="background:#f4f4f4;text-align:center;">
+                <div id="demo-box" style="width:400px;background:white;border:2px solid black;margin-top:50px;margin-bottom:50px;margin-left:auto;margin-right:auto;padding:20px;border-radius:10px;">
+                  <h2 style="color:#333;margin:0 0 12px;">Beautiful Nature</h2>
+                  <img src="../images/activity6/margin.png" alt="Sample" style="width:70%;height:200px;object-fit:cover;margin-top:12px;margin-bottom:12px;border-radius:8px;display:block;margin-left:auto;margin-right:auto;">
+                  <div style="color:#555;font-size:13px;margin-top:10px;">This shows how CSS margin is applied to the box and image.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Exercise card -->
+        <div class="exercise-list">
+          <div class="exercise-card">
+            <div class="exercise-header open" onclick="toggleExercise(this)">
+              <span class="ex-badge">Exercise</span>
+              <div>
+                <div class="ex-title">CSS Margin Example</div>
+                <div class="ex-sub">Using margin properties on a box and image element.</div>
+              </div>
+              <span class="ex-chevron">&#9660;</span>
+            </div>
+            <div class="exercise-body open">
+              <div class="ex-tabs">
+                <button class="ex-tab-btn active" onclick="switchTab(this,'act6-preview')">&#128247; Output</button>
+                <button class="ex-tab-btn" onclick="switchTab(this,'act6-code')">&#128196; Code</button>
+              </div>
+              <div class="ex-panel active" id="act6-preview">
+                <div style="background:#f4f4f4;border-radius:8px;overflow:auto;">
+                  <div style="width:400px;background:white;border:2px solid black;margin:50px auto;padding:20px;border-radius:10px;">
+                    <h2 style="color:#333;margin:0 0 10px;">Beautiful Nature</h2>
+                    <img src="../images/activity6/margin.png" alt="Nature" style="width:70%;height:200px;object-fit:cover;margin-top:12px;margin-bottom:12px;border-radius:8px;display:block;">
+                    <div style="color:#555;font-size:13px;">This example shows how CSS margin is applied.</div>
+                  </div>
+                </div>
+              </div>
+              <div class="ex-panel" id="act6-code">
+                <div class="code-block">
+                  <div class="code-block-label">
+                    <span>&#128196; HTML Source Code</span>
+                    <button class="btn-copy" onclick="copyCode('code-act6',this)">&#128203; Copy</button>
+                  </div>
+                  <pre class="code-pre" id="code-act6">&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;CSS Margin Example&lt;/title&gt;
+    &lt;style&gt;
+        body { font-family: Arial, sans-serif; background-color: #f4f4f4; text-align: center; }
+        .box {
+            width: 400px;
+            background-color: white;
+            border: 2px solid black;
+            margin-top: 50px;
+            margin-bottom: 50px;
+            margin-left: auto;
+            margin-right: auto;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        .box img {
+            width: 70%;
+            height: 250px;
+            margin-top: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;CSS Margin Example&lt;/h1&gt;
+    &lt;div class="box"&gt;
+        &lt;h2&gt;Beautiful Nature&lt;/h2&gt;
+        &lt;img src="baby.jpg" alt="Nature Image"&gt;
+        &lt;div&gt;This example shows how CSS margin is applied.&lt;/div&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Concept explanation -->
+        <div class="act-content-card" style="margin-top:20px;">
+          <h3>&#128218; Concept: CSS Margin</h3>
+          <ul class="task-list" style="margin-top:12px;">
+            <li class="task-item"><span class="task-dot"></span><div><strong>margin-top</strong> — space above the element</div></li>
+            <li class="task-item"><span class="task-dot"></span><div><strong>margin-bottom</strong> — space below the element</div></li>
+            <li class="task-item"><span class="task-dot"></span><div><strong>margin-left / margin-right</strong> — space on the sides; <code>auto</code> centers horizontally</div></li>
+            <li class="task-item"><span class="task-dot"></span><div><strong>shorthand:</strong> <code>margin: 10px 20px</code> = top/bottom 10px, left/right 20px</div></li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </div>
+  <div class="lightbox" id="lightbox">
+    <button class="lb-close" onclick="closeLightbox()">&#10005;</button>
+    <img id="lb-img" src="" alt=""/>
+    <div class="lb-caption" id="lb-caption"></div>
+  </div>
+  <script src="../js/main.js"></script>
+  <script>
+    function switchTab(btn, panelId) {
+      const card = btn.closest('.exercise-body');
+      card.querySelectorAll('.ex-tab-btn').forEach(b => b.classList.remove('active'));
+      card.querySelectorAll('.ex-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(panelId).classList.add('active');
+    }
+    function copyCode(id, btn) {
+      const text = document.getElementById(id).innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        btn.textContent = '✓ Copied!';
+        btn.classList.add('copied');
+        setTimeout(() => { btn.innerHTML = '📋 Copy'; btn.classList.remove('copied'); }, 2000);
+      });
+    }
+    function updateMargin() {
+      const mt = document.getElementById('mt').value;
+      const mb = document.getElementById('mb').value;
+      document.getElementById('mt-val').textContent = mt;
+      document.getElementById('mb-val').textContent = mb;
+      const box = document.getElementById('demo-box');
+      box.style.marginTop = mt + 'px';
+      box.style.marginBottom = mb + 'px';
+    }
+  </script>
+</body>
+</html>

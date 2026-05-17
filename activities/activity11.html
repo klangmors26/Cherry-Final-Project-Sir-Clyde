@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CherryPortal - Activity 11: MySQL Database Integration</title>
+  <link rel="stylesheet" href="../css/style.css"/>
+</head>
+<body>
+  <div class="mobile-topbar">
+    <button class="hamburger" onclick="toggleSidebar()">&#9776;</button>
+    <span class="mobile-brand">Activity 11</span>
+    <div style="width:28px"></div>
+  </div>
+  <div class="app-layout">
+    <div class="sidebar-overlay" id="sidebar-overlay" onclick="closeSidebar()"></div>
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-brand">
+          <div class="logo-mark">&#127891;</div>
+          <span class="sidebar-brand-name">CherryPortal</span>
+        </div>
+        <div class="sidebar-user">
+          <div class="user-avatar" id="sb-avatar">C</div>
+          <div>
+            <div class="user-info-name" id="sb-name">Cherry Mae</div>
+            <div class="user-info-role">Student</div>
+          </div>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">Menu</div>
+        <a class="nav-item" href="../home.html"><span class="nav-icon">&#127968;</span> Home</a>
+        <div class="nav-section-label" style="margin-top:16px">HTML Activities</div>
+        <a class="nav-item" href="activity1.html"><span class="nav-icon">1</span> Activity 1</a>
+        <a class="nav-item" href="activity2.html"><span class="nav-icon">2</span> Activity 2</a>
+        <a class="nav-item" href="activity3.html"><span class="nav-icon">3</span> Activity 3</a>
+        <a class="nav-item" href="activity4.html"><span class="nav-icon">4</span> Activity 4</a>
+        <a class="nav-item" href="activity5.html"><span class="nav-icon">5</span> Activity 5</a>
+        <div class="nav-section-label" style="margin-top:16px">CSS Activities</div>
+        <a class="nav-item" href="activity6.html"><span class="nav-icon">6</span> Activity 6</a>
+        <a class="nav-item" href="activity7.html"><span class="nav-icon">7</span> Activity 7</a>
+        <a class="nav-item" href="activity8.html"><span class="nav-icon">8</span> Activity 8</a>
+        <a class="nav-item" href="activity9.html"><span class="nav-icon">9</span> Activity 9</a>
+        <a class="nav-item" href="activity10.html"><span class="nav-icon">10</span> Activity 10</a>
+        <div class="nav-section-label" style="margin-top:16px">PHP &amp; MySQL</div>
+        <a class="nav-item active" href="activity11.html"><span class="nav-icon">11</span> Activity 11</a>
+        <a class="nav-item" href="activity12.html"><span class="nav-icon">12</span> Activity 12</a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="btn-logout" onclick="doLogout()"><span class="nav-icon">&#8617;</span> Log Out</button>
+      </div>
+    </aside>
+    <div class="main-wrap">
+      <div class="page-content">
+        <div class="act-page-header">
+          <div class="act-page-num">11</div>
+          <div>
+            <div class="act-page-title">MySQL Database Integration</div>
+            <div class="act-page-sub">Connect PHP to a MySQL database and perform live CRUD operations.</div>
+          </div>
+        </div>
+
+        <!-- Live notice banner -->
+        <div style="background:rgba(52,211,153,.1);border:1.5px solid var(--green);border-radius:12px;padding:16px 20px;margin-bottom:24px;display:flex;gap:14px;align-items:center;">
+          <span style="font-size:22px;">&#128994;</span>
+          <div>
+            <div style="font-size:14px;font-weight:700;color:var(--green);margin-bottom:3px;">Live on Hostinger</div>
+            <div style="font-size:13px;color:var(--muted2);">This page on the deployed server fetches real data from MySQL using PHP. The demo below simulates the interface.</div>
+          </div>
+        </div>
+
+        <!-- Simulated DB table -->
+        <div class="act-content-card" style="margin-bottom:20px;">
+          <h3>&#128202; Database Table: <code style="color:var(--accent);font-size:13px;">students</code></h3>
+          <p style="color:var(--muted2);font-size:13px;margin:8px 0 16px;">Simulated data pulled from <strong>cherrydb.students</strong> via <code>SELECT * FROM students</code></p>
+          <div style="overflow-x:auto;">
+            <table id="db-table" style="width:100%;border-collapse:collapse;font-size:14px;">
+              <thead>
+                <tr style="background:#4CAF50;color:white;">
+                  <th style="padding:12px;border:1px solid #333;text-align:center;">id</th>
+                  <th style="padding:12px;border:1px solid #333;text-align:center;">student_name</th>
+                  <th style="padding:12px;border:1px solid #333;text-align:center;">course</th>
+                  <th style="padding:12px;border:1px solid #333;text-align:center;">year_level</th>
+                  <th style="padding:12px;border:1px solid #333;text-align:center;">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="db-tbody">
+                <tr style="background:#f9f9f9;"><td style="padding:10px;border:1px solid #ccc;text-align:center;color:#333;">1</td><td style="padding:10px;border:1px solid #ccc;text-align:center;color:#333;">Cherry Mae Morales</td><td style="padding:10px;border:1px solid #ccc;text-align:center;color:#333;">BSIT</td><td style="padding:10px;border:1px solid #ccc;text-align:center;color:#333;">2nd Year</td><td style="padding:10px;border:1px solid #ccc;text-align:center;"><button onclick="deleteRow(this)" style="background:#e74c3c;color:white;border:none;padding:4px 10px;border-radius:5px;cursor:pointer;font-size:12px;">Delete</button></td></tr>
+                <tr><td style="padding:10px;border:1px solid #ccc;text-align:center;color:#333;">2</td><td style="padding:10px;border:1px solid #ccc;text-align:center;color:#333;">Ecel Ladaga</td><td style="padding:10px;border:1px solid #ccc;text-align:center;color:#333;">BSIT</td><td style="padding:10px;border:1px solid #ccc;text-align:center;color:#333;">2nd Year</td><td style="padding:10px;border:1px solid #ccc;text-align:center;"><button onclick="deleteRow(this)" style="background:#e74c3c;color:white;border:none;padding:4px 10px;border-radius:5px;cursor:pointer;font-size:12px;">Delete</button></td></tr>
+                <tr style="background:#f9f9f9;"><td style="padding:10px;border:1px solid #ccc;text-align:center;color:#333;">3</td><td style="padding:10px;border:1px solid #ccc;text-align:center;color:#333;">Lycah Mae Lingo</td><td style="padding:10px;border:1px solid #ccc;text-align:center;color:#333;">BSIT</td><td style="padding:10px;border:1px solid #ccc;text-align:center;color:#333;">2nd Year</td><td style="padding:10px;border:1px solid #ccc;text-align:center;"><button onclick="deleteRow(this)" style="background:#e74c3c;color:white;border:none;padding:4px 10px;border-radius:5px;cursor:pointer;font-size:12px;">Delete</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Add record form -->
+          <div style="margin-top:20px;padding-top:18px;border-top:1px solid var(--border);">
+            <div style="font-size:13px;font-weight:700;color:var(--green);letter-spacing:.05em;text-transform:uppercase;margin-bottom:12px;">&#43; Add New Record (Live Demo)</div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;">
+              <input type="text" id="new-name" placeholder="Student Name" style="padding:9px 13px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:13px;font-family:'Outfit',sans-serif;flex:1;min-width:150px;">
+              <input type="text" id="new-course" placeholder="Course" style="padding:9px 13px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:13px;font-family:'Outfit',sans-serif;width:100px;">
+              <input type="text" id="new-year" placeholder="Year Level" style="padding:9px 13px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:13px;font-family:'Outfit',sans-serif;width:100px;">
+              <button onclick="addRecord()" style="padding:9px 18px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:white;border:none;border-radius:8px;font-weight:700;font-size:13px;cursor:pointer;font-family:'Outfit',sans-serif;">Insert</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PHP Code -->
+        <div class="exercise-list">
+          <div class="exercise-card">
+            <div class="exercise-header open" onclick="toggleExercise(this)">
+              <span class="ex-badge">PHP Code</span>
+              <div>
+                <div class="ex-title">Database Connection &amp; Query</div>
+                <div class="ex-sub">PHP code used to connect to MySQL and fetch all student records.</div>
+              </div>
+              <span class="ex-chevron">&#9660;</span>
+            </div>
+            <div class="exercise-body open">
+              <div class="code-block">
+                <div class="code-block-label">
+                  <span>&#128196; PHP Source Code (activity11.php)</span>
+                  <button class="btn-copy" onclick="copyCode('code-act11',this)">&#128203; Copy</button>
+                </div>
+                <pre class="code-pre" id="code-act11">&lt;?php
+// ── Database Connection ──────────────────────────
+$host     = "localhost";
+$username = "root";
+$password = "";
+$database = "cherrydb";
+
+$conn = new mysqli($host, $username, $password, $database);
+
+if ($conn-&gt;connect_error) {
+    die("Connection failed: " . $conn-&gt;connect_error);
+}
+
+// ── INSERT handler ──────────────────────────────
+if ($_SERVER["REQUEST_METHOD"] == "POST" &amp;&amp; isset($_POST['student_name'])) {
+    $name  = $conn-&gt;real_escape_string($_POST['student_name']);
+    $course = $conn-&gt;real_escape_string($_POST['course']);
+    $year  = $conn-&gt;real_escape_string($_POST['year_level']);
+    $conn-&gt;query("INSERT INTO students (student_name, course, year_level)
+                  VALUES ('$name', '$course', '$year')");
+    header("Location: activity11.php");
+    exit();
+}
+
+// ── DELETE handler ──────────────────────────────
+if (isset($_GET['delete'])) {
+    $id = (int) $_GET['delete'];
+    $conn-&gt;query("DELETE FROM students WHERE id = $id");
+    header("Location: activity11.php");
+    exit();
+}
+
+// ── Fetch all records ───────────────────────────
+$result = $conn-&gt;query("SELECT * FROM students ORDER BY id ASC");
+?&gt;
+
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Students Database&lt;/title&gt;
+    &lt;link rel="stylesheet" href="../css/style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;table&gt;
+        &lt;tr&gt;
+            &lt;th&gt;ID&lt;/th&gt;&lt;th&gt;Name&lt;/th&gt;&lt;th&gt;Course&lt;/th&gt;&lt;th&gt;Year&lt;/th&gt;&lt;th&gt;Action&lt;/th&gt;
+        &lt;/tr&gt;
+        &lt;?php while ($row = $result-&gt;fetch_assoc()): ?&gt;
+        &lt;tr&gt;
+            &lt;td&gt;&lt;?= $row['id'] ?&gt;&lt;/td&gt;
+            &lt;td&gt;&lt;?= htmlspecialchars($row['student_name']) ?&gt;&lt;/td&gt;
+            &lt;td&gt;&lt;?= htmlspecialchars($row['course']) ?&gt;&lt;/td&gt;
+            &lt;td&gt;&lt;?= htmlspecialchars($row['year_level']) ?&gt;&lt;/td&gt;
+            &lt;td&gt;
+                &lt;a href="?delete=&lt;?= $row['id'] ?&gt;"
+                   onclick="return confirm('Delete this record?')"&gt;Delete&lt;/a&gt;
+            &lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;?php endwhile; ?&gt;
+    &lt;/table&gt;
+
+    &lt;!-- Add new student form --&gt;
+    &lt;form method="POST"&gt;
+        &lt;input name="student_name" placeholder="Name" required&gt;
+        &lt;input name="course" placeholder="Course" required&gt;
+        &lt;input name="year_level" placeholder="Year Level" required&gt;
+        &lt;button type="submit"&gt;Add Student&lt;/button&gt;
+    &lt;/form&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+&lt;?php $conn-&gt;close(); ?&gt;</pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+  <div class="lightbox" id="lightbox">
+    <button class="lb-close" onclick="closeLightbox()">&#10005;</button>
+    <img id="lb-img" src="" alt=""/>
+    <div class="lb-caption" id="lb-caption"></div>
+  </div>
+  <script src="../js/main.js"></script>
+  <script>
+    let nextId = 4;
+    function addRecord() {
+      const name = document.getElementById('new-name').value.trim();
+      const course = document.getElementById('new-course').value.trim();
+      const year = document.getElementById('new-year').value.trim();
+      if (!name || !course || !year) return alert('Please fill in all fields.');
+      const tbody = document.getElementById('db-tbody');
+      const rows = tbody.querySelectorAll('tr');
+      const isEven = rows.length % 2 === 0;
+      const tr = document.createElement('tr');
+      tr.style.background = isEven ? '#f9f9f9' : '';
+      tr.innerHTML = `
+        <td style="padding:10px;border:1px solid #ccc;text-align:center;color:#333;">${nextId++}</td>
+        <td style="padding:10px;border:1px solid #ccc;text-align:center;color:#333;">${name}</td>
+        <td style="padding:10px;border:1px solid #ccc;text-align:center;color:#333;">${course}</td>
+        <td style="padding:10px;border:1px solid #ccc;text-align:center;color:#333;">${year}</td>
+        <td style="padding:10px;border:1px solid #ccc;text-align:center;"><button onclick="deleteRow(this)" style="background:#e74c3c;color:white;border:none;padding:4px 10px;border-radius:5px;cursor:pointer;font-size:12px;">Delete</button></td>
+      `;
+      tbody.appendChild(tr);
+      document.getElementById('new-name').value = '';
+      document.getElementById('new-course').value = '';
+      document.getElementById('new-year').value = '';
+    }
+    function deleteRow(btn) {
+      if (confirm('Delete this record?')) btn.closest('tr').remove();
+    }
+    function copyCode(id, btn) {
+      const text = document.getElementById(id).innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        btn.textContent = '✓ Copied!'; btn.classList.add('copied');
+        setTimeout(() => { btn.innerHTML = '📋 Copy'; btn.classList.remove('copied'); }, 2000);
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CherryPortal - Activity 2: CSS Text Styling</title>
+  <link rel="stylesheet" href="../css/style.css"/>
+</head>
+<body>
+    <div class="mobile-topbar">
+      <button class="hamburger" onclick="toggleSidebar()">&#9776;</button>
+      <span class="mobile-brand">Activity 2</span>
+      <div style="width:28px"></div>
+    </div>
+    <div class="app-layout">
+      <div class="sidebar-overlay" id="sidebar-overlay" onclick="closeSidebar()"></div>
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <div class="sidebar-brand">
+            <div class="logo-mark">&#127891;</div>
+            <span class="sidebar-brand-name">CherryPortal</span>
+          </div>
+          <div class="sidebar-user">
+            <div class="user-avatar" id="sb-avatar">C</div>
+            <div>
+              <div class="user-info-name" id="sb-name">Cherry Mae</div>
+              <div class="user-info-role">Student</div>
+            </div>
+          </div>
+        </div>
+        <nav class="sidebar-nav">
+          <div class="nav-section-label">Menu</div>
+          <a class="nav-item" href="../home.html"><span class="nav-icon">&#127968;</span> Home</a>
+          <div class="nav-section-label" style="margin-top:16px">HTML Activities</div>
+          <a class="nav-item" href="activity1.html"><span class="nav-icon">1</span> Activity 1</a>
+          <a class="nav-item active" href="activity2.html"><span class="nav-icon">2</span> Activity 2</a>
+          <a class="nav-item" href="activity3.html"><span class="nav-icon">3</span> Activity 3</a>
+          <a class="nav-item" href="activity4.html"><span class="nav-icon">4</span> Activity 4</a>
+          <a class="nav-item" href="activity5.html"><span class="nav-icon">5</span> Activity 5</a>
+          <div class="nav-section-label" style="margin-top:16px">CSS Activities</div>
+          <a class="nav-item" href="activity6.html"><span class="nav-icon">6</span> Activity 6</a>
+          <a class="nav-item" href="activity7.html"><span class="nav-icon">7</span> Activity 7</a>
+          <a class="nav-item" href="activity8.html"><span class="nav-icon">8</span> Activity 8</a>
+          <a class="nav-item" href="activity9.html"><span class="nav-icon">9</span> Activity 9</a>
+          <a class="nav-item" href="activity10.html"><span class="nav-icon">10</span> Activity 10</a>
+          <div class="nav-section-label" style="margin-top:16px">PHP &amp; MySQL</div>
+          <a class="nav-item" href="activity11.html"><span class="nav-icon">11</span> Activity 11</a>
+          <a class="nav-item" href="activity12.html"><span class="nav-icon">12</span> Activity 12</a>
+        </nav>
+        <div class="sidebar-footer">
+          <button class="btn-logout" onclick="doLogout()"><span class="nav-icon">&#8617;</span> Log Out</button>
+        </div>
+      </aside>
+      <div class="main-wrap">
+        <div class="page-content">
+          <div class="act-page-header">
+            <div class="act-page-num">2</div>
+            <div>
+              <div class="act-page-title">CSS Text Styling</div>
+              <div class="act-page-sub">Apply colors, font families, and text formatting using inline CSS.</div>
+            </div>
+          </div>
+          <div class="exercise-list">
+            <div class="exercise-card">
+              <div class="exercise-header" onclick="toggleExercise(this)">
+                <span class="ex-badge">Exercise A</span>
+                <div>
+                  <div class="ex-title">Colored Name</div>
+                  <div class="ex-sub">Print your name in green.</div>
+                </div>
+                <span class="ex-chevron">&#9660;</span>
+              </div>
+              <div class="exercise-body">
+                <div class="ex-tabs">
+                  <button class="ex-tab-btn active" onclick="switchTab(this,'act2-ex1-preview')">&#128247; Output</button>
+                  <button class="ex-tab-btn" onclick="switchTab(this,'act2-ex1-code')">&#128196; Code</button>
+                </div>
+                <div class="ex-panel active" id="act2-ex1-preview">
+                  <div class="ss-grid">
+              <div class="ss-item" onclick="openLightbox('../images/activity2/act2-1.png','act2-1.html — Name in green color')">
+                <img src="../images/activity2/act2-1.png" alt="act2-1.html — Name in green color" loading="lazy"/>
+                <div class="ss-caption">act2-1.html — Name in green color</div>
+              </div>
+                  </div>
+                </div>
+                <div class="ex-panel" id="act2-ex1-code">
+            <div class="code-block">
+              <div class="code-block-label">
+                <span>&#128196; HTML Source Code</span>
+                <button class="btn-copy" onclick="copyCode('code-act2-ex1', this)">&#128203; Copy</button>
+              </div>
+              <pre class="code-pre" id="code-act2-ex1">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;body&gt;
+    &lt;p style=&quot;color: green;&quot;&gt;Cherry Mae Morales&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </div>
+                </div>
+              </div>
+            </div>
+            <div class="exercise-card">
+              <div class="exercise-header" onclick="toggleExercise(this)">
+                <span class="ex-badge">Exercise B</span>
+                <div>
+                  <div class="ex-title">Rainbow Numbers</div>
+                  <div class="ex-sub">Print the numbers 1 - 10, each number being a different color.</div>
+                </div>
+                <span class="ex-chevron">&#9660;</span>
+              </div>
+              <div class="exercise-body">
+                <div class="ex-tabs">
+                  <button class="ex-tab-btn active" onclick="switchTab(this,'act2-ex2-preview')">&#128247; Output</button>
+                  <button class="ex-tab-btn" onclick="switchTab(this,'act2-ex2-code')">&#128196; Code</button>
+                </div>
+                <div class="ex-panel active" id="act2-ex2-preview">
+                  <div class="ss-grid">
+              <div class="ss-item" onclick="openLightbox('../images/activity2/act2-2.png','act2-2.html — Numbers 1-10 in rainbow colors')">
+                <img src="../images/activity2/act2-2.png" alt="act2-2.html — Numbers 1-10 in rainbow colors" loading="lazy"/>
+                <div class="ss-caption">act2-2.html — Numbers 1-10 in rainbow colors</div>
+              </div>
+                  </div>
+                </div>
+                <div class="ex-panel" id="act2-ex2-code">
+            <div class="code-block">
+              <div class="code-block-label">
+                <span>&#128196; HTML Source Code</span>
+                <button class="btn-copy" onclick="copyCode('code-act2-ex2', this)">&#128203; Copy</button>
+              </div>
+              <pre class="code-pre" id="code-act2-ex2">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;body&gt;
+    &lt;p style=&quot;color: red;&quot;&gt;1&lt;/p&gt;
+    &lt;p style=&quot;color: orange;&quot;&gt;2&lt;/p&gt;
+    &lt;p style=&quot;color: yellow;&quot;&gt;3&lt;/p&gt;
+    &lt;p style=&quot;color: green;&quot;&gt;4&lt;/p&gt;
+    &lt;p style=&quot;color: blue;&quot;&gt;5&lt;/p&gt;
+    &lt;p style=&quot;color: indigo;&quot;&gt;6&lt;/p&gt;
+    &lt;p style=&quot;color: violet;&quot;&gt;7&lt;/p&gt;
+    &lt;p style=&quot;color: pink;&quot;&gt;8&lt;/p&gt;
+    &lt;p style=&quot;color: brown;&quot;&gt;9&lt;/p&gt;
+    &lt;p style=&quot;color: gray;&quot;&gt;10&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </div>
+                </div>
+              </div>
+            </div>
+            <div class="exercise-card">
+              <div class="exercise-header" onclick="toggleExercise(this)">
+                <span class="ex-badge">Exercise C</span>
+                <div>
+                  <div class="ex-title">Font Family</div>
+                  <div class="ex-sub">Prints your name in a Tahoma font.</div>
+                </div>
+                <span class="ex-chevron">&#9660;</span>
+              </div>
+              <div class="exercise-body">
+                <div class="ex-tabs">
+                  <button class="ex-tab-btn active" onclick="switchTab(this,'act2-ex3-preview')">&#128247; Output</button>
+                  <button class="ex-tab-btn" onclick="switchTab(this,'act2-ex3-code')">&#128196; Code</button>
+                </div>
+                <div class="ex-panel active" id="act2-ex3-preview">
+                  <div class="ss-grid">
+              <div class="ss-item" onclick="openLightbox('../images/activity2/act2-3.png','act2-3.html — Name in Tahoma font')">
+                <img src="../images/activity2/act2-3.png" alt="act2-3.html — Name in Tahoma font" loading="lazy"/>
+                <div class="ss-caption">act2-3.html — Name in Tahoma font</div>
+              </div>
+                  </div>
+                </div>
+                <div class="ex-panel" id="act2-ex3-code">
+            <div class="code-block">
+              <div class="code-block-label">
+                <span>&#128196; HTML Source Code</span>
+                <button class="btn-copy" onclick="copyCode('code-act2-ex3', this)">&#128203; Copy</button>
+              </div>
+              <pre class="code-pre" id="code-act2-ex3">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;body&gt;
+    &lt;p style=&quot;font-family: Tahoma;&quot;&gt;Cherry Mae Morales&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </div>
+                </div>
+              </div>
+            </div>
+            <div class="exercise-card">
+              <div class="exercise-header" onclick="toggleExercise(this)">
+                <span class="ex-badge">Exercise D</span>
+                <div>
+                  <div class="ex-title">Mixed Font Families</div>
+                  <div class="ex-sub">Print a paragraph with 4 - 5 sentences. Each sentence should be a different font.</div>
+                </div>
+                <span class="ex-chevron">&#9660;</span>
+              </div>
+              <div class="exercise-body">
+                <div class="ex-tabs">
+                  <button class="ex-tab-btn active" onclick="switchTab(this,'act2-ex4-preview')">&#128247; Output</button>
+                  <button class="ex-tab-btn" onclick="switchTab(this,'act2-ex4-code')">&#128196; Code</button>
+                </div>
+                <div class="ex-panel active" id="act2-ex4-preview">
+                  <div class="ss-grid">
+              <div class="ss-item" onclick="openLightbox('../images/activity2/act2-4.png','act2-4.html — Five sentences in five different fonts')">
+                <img src="../images/activity2/act2-4.png" alt="act2-4.html — Five sentences in five different fonts" loading="lazy"/>
+                <div class="ss-caption">act2-4.html — Five sentences in five different fonts</div>
+              </div>
+                  </div>
+                </div>
+                <div class="ex-panel" id="act2-ex4-code">
+            <div class="code-block">
+              <div class="code-block-label">
+                <span>&#128196; HTML Source Code</span>
+                <button class="btn-copy" onclick="copyCode('code-act2-ex4', this)">&#128203; Copy</button>
+              </div>
+              <pre class="code-pre" id="code-act2-ex4">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;body&gt;
+    &lt;p&gt;
+        &lt;span style=&quot;font-family: Arial;&quot;&gt;I enjoy learning new languages.&lt;/span&gt;&lt;br&gt;
+        &lt;span style=&quot;font-family: Tahoma;&quot;&gt;My favorite hobby is watching dramas.&lt;/span&gt;&lt;br&gt;
+        &lt;span style=&quot;font-family: Verdana;&quot;&gt;I love solving math problems.&lt;/span&gt;&lt;br&gt;
+        &lt;span style=&quot;font-family: Georgia;&quot;&gt;Nothing is impossible.&lt;/span&gt;&lt;br&gt;
+        &lt;span style=&quot;font-family: Courier New;&quot;&gt;Happy and contented.&lt;/span&gt;
+    &lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </div>
+                </div>
+              </div>
+            </div>
+            <div class="exercise-card">
+              <div class="exercise-header" onclick="toggleExercise(this)">
+                <span class="ex-badge">Exercise E</span>
+                <div>
+                  <div class="ex-title">Text Formatting Tags</div>
+                  <div class="ex-sub">Print a paragraph that is a description of a book, include the title of the book as well as its author.
+Names and titles should be underlined, adjectives should be italicized and bolded.</div>
+                </div>
+                <span class="ex-chevron">&#9660;</span>
+              </div>
+              <div class="exercise-body">
+                <div class="ex-tabs">
+                  <button class="ex-tab-btn active" onclick="switchTab(this,'act2-ex5-preview')">&#128247; Output</button>
+                  <button class="ex-tab-btn" onclick="switchTab(this,'act2-ex5-code')">&#128196; Code</button>
+                </div>
+                <div class="ex-panel active" id="act2-ex5-preview">
+                  <div class="ss-grid">
+              <div class="ss-item" onclick="openLightbox('../images/activity2/act2-5.png','act2-5.html — Great Gatsby review with b, i, u tags')">
+                <img src="../images/activity2/act2-5.png" alt="act2-5.html — Great Gatsby review with b, i, u tags" loading="lazy"/>
+                <div class="ss-caption">act2-5.html — Great Gatsby review with b, i, u tags</div>
+              </div>
+                  </div>
+                </div>
+                <div class="ex-panel" id="act2-ex5-code">
+            <div class="code-block">
+              <div class="code-block-label">
+                <span>&#128196; HTML Source Code</span>
+                <button class="btn-copy" onclick="copyCode('code-act2-ex5', this)">&#128203; Copy</button>
+              </div>
+              <pre class="code-pre" id="code-act2-ex5">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;body&gt;
+    &lt;p&gt;
+        &lt;u&gt;The Great Gatsby&lt;/u&gt; by &lt;u&gt;F. Scott Fitzgerald&lt;/u&gt; is a 
+        &lt;b&gt;&lt;i&gt;captivating&lt;/i&gt;&lt;/b&gt; novel set in the 1920s. The story follows 
+        &lt;b&gt;&lt;i&gt;wealthy&lt;/i&gt;&lt;/b&gt; characters and their &lt;b&gt;&lt;i&gt;dramatic&lt;/i&gt;&lt;/b&gt; lives. 
+        Its &lt;b&gt;&lt;i&gt;beautiful&lt;/i&gt;&lt;/b&gt; prose and &lt;b&gt;&lt;i&gt;thought-provoking&lt;/i&gt;&lt;/b&gt; themes 
+        make it a classic worth reading.
+    &lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </div>
+                </div>
+              </div>
+            </div>
+            <div class="exercise-card">
+              <div class="exercise-header" onclick="toggleExercise(this)">
+                <span class="ex-badge">Exercise F</span>
+                <div>
+                  <div class="ex-title">Heading Size Letters</div>
+                  <div class="ex-sub">Print your name to the screen with every letter being a different heading size.</div>
+                </div>
+                <span class="ex-chevron">&#9660;</span>
+              </div>
+              <div class="exercise-body">
+                <div class="ex-tabs">
+                  <button class="ex-tab-btn active" onclick="switchTab(this,'act2-ex6-preview')">&#128247; Output</button>
+                  <button class="ex-tab-btn" onclick="switchTab(this,'act2-ex6-code')">&#128196; Code</button>
+                </div>
+                <div class="ex-panel active" id="act2-ex6-preview">
+                  <div class="ss-grid">
+              <div class="ss-item" onclick="openLightbox('../images/activity2/act2-6.png','act2-6.html — Name split letter-by-letter into headings')">
+                <img src="../images/activity2/act2-6.png" alt="act2-6.html — Name split letter-by-letter into headings" loading="lazy"/>
+                <div class="ss-caption">act2-6.html — Name split letter-by-letter into headings</div>
+              </div>
+                  </div>
+                </div>
+                <div class="ex-panel" id="act2-ex6-code">
+            <div class="code-block">
+              <div class="code-block-label">
+                <span>&#128196; HTML Source Code</span>
+                <button class="btn-copy" onclick="copyCode('code-act2-ex6', this)">&#128203; Copy</button>
+              </div>
+              <pre class="code-pre" id="code-act2-ex6">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;body&gt;
+
+&lt;h1&gt;C&lt;/h1&gt;
+&lt;h2&gt;h&lt;/h2&gt;
+&lt;h3&gt;e&lt;/h3&gt;
+&lt;h4&gt;r&lt;/h4&gt;
+&lt;h5&gt;r&lt;/h5&gt;
+&lt;h6&gt;y&lt;/h6&gt;
+
+&lt;h1&gt;M&lt;/h1&gt;
+&lt;h2&gt;a&lt;/h2&gt;
+&lt;h3&gt;e&lt;/h3&gt;
+
+&lt;h1&gt;M&lt;/h1&gt;
+&lt;h2&gt;o&lt;/h2&gt;
+&lt;h3&gt;r&lt;/h3&gt;
+&lt;h4&gt;a&lt;/h4&gt;
+&lt;h5&gt;l&lt;/h5&gt;
+&lt;h6&gt;e&lt;/h6&gt;
+&lt;h3&gt;s&lt;/h3&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+      <button class="lb-close" onclick="closeLightbox()">&#10005;</button>
+      <img id="lb-img" src="" alt=""/>
+      <div class="lb-caption" id="lb-caption"></div>
+    </div>
+  <script src="../js/main.js"></script>
+  <script>
+    function switchTab(btn, panelId) {
+      const card = btn.closest('.exercise-body');
+      card.querySelectorAll('.ex-tab-btn').forEach(b => b.classList.remove('active'));
+      card.querySelectorAll('.ex-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(panelId).classList.add('active');
+    }
+    function copyCode(id, btn) {
+      const text = document.getElementById(id).innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        btn.textContent = '&#10003; Copied!';
+        btn.classList.add('copied');
+        setTimeout(() => { btn.innerHTML = '&#128203; Copy'; btn.classList.remove('copied'); }, 2000);
+      });
+    }
+  </script>
+</body>
+</html>
